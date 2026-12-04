@@ -25,12 +25,16 @@ data class CarDisplay(
     /** Car action-strip buttons collapsed to a single arrow. */
     val buttonsHidden: Boolean = false,
     /** Personal build only: hide video above 30 km/h (always on in the GitHub build). */
-    val safetyLock: Boolean = false
+    val safetyLock: Boolean = false,
+    /** Live picture in the side card next to Waze / Google Maps: frames per second, 0 = still picture only. */
+    val cardFps: Int = 2
 ) {
-    fun encode() = "layout=${layout.name};panel=$panelPercent;fit=${fit.name};browser=${if (browserBeside) 1 else 0};hidden=${if (buttonsHidden) 1 else 0};lock=${if (safetyLock) 1 else 0}"
+    fun encode() = "layout=${layout.name};panel=$panelPercent;fit=${fit.name};browser=${if (browserBeside) 1 else 0};hidden=${if (buttonsHidden) 1 else 0};lock=${if (safetyLock) 1 else 0};card=$cardFps"
 
     companion object {
         val PANEL_SIZES = listOf(40, 50, 60, 70)
+        val CARD_RATES = listOf(0, 1, 2, 4)
+        fun cardLabel(fps: Int) = if (fps == 0) "Still" else "$fps fps"
         fun decode(value: String?): CarDisplay {
             if (value.isNullOrBlank()) return CarDisplay()
             val map = value.split(';').mapNotNull { part -> part.split('=', limit = 2).takeIf { it.size == 2 }?.let { it[0] to it[1] } }.toMap()
@@ -40,7 +44,8 @@ data class CarDisplay(
                 fit = CarFit.entries.firstOrNull { it.name == map["fit"] } ?: CarFit.FIT,
                 browserBeside = map["browser"] == "1",
                 buttonsHidden = map["hidden"] == "1",
-                safetyLock = map["lock"] == "1"
+                safetyLock = map["lock"] == "1",
+                cardFps = map["card"]?.toIntOrNull()?.takeIf { it in CARD_RATES } ?: 2
             )
         }
     }

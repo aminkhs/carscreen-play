@@ -30,6 +30,37 @@ object SharedPlayer {
 
     fun get(context: Context): ExoPlayer = instance ?: build(context.applicationContext).also { instance = it }
 
+    // ---- Which view shows the picture ---------------------------------------------------------
+    // A player draws to one surface at a time. The full car screen wins over the hidden side-card copy;
+    // among equal priorities, the latest claim wins. Releasing hands the picture back to the next one.
+
+    const val PRIORITY_COVER = 0
+    const val PRIORITY_CAR_SCREEN = 1
+    private class Owner(val view: androidx.media3.ui.PlayerView, val priority: Int)
+    private val owners = mutableListOf<Owner>()
+
+    fun claimVideo(view: androidx.media3.ui.PlayerView, priority: Int) {
+        owners.removeAll { it.view === view }
+        owners += Owner(view, priority)
+        assignVideo()
+    }
+
+    fun releaseVideo(view: androidx.media3.ui.PlayerView) {
+        owners.removeAll { it.view === view }
+        view.player = null
+        assignVideo()
+    }
+
+    /** True while the full car screen shows the video (then the side card gets no live frames). */
+    val carScreenShowsVideo: Boolean get() = owners.any { it.priority == PRIORITY_CAR_SCREEN }
+
+    private fun assignVideo() {
+        val player = instance ?: return
+        val active = owners.lastOrNull { o -> o.priority == owners.maxOf { it.priority } }
+        owners.filter { it !== active }.forEach { if (it.view.player != null) it.view.player = null }
+        if (active != null && active.view.player !== player) active.view.player = player
+    }
+
     private fun build(context: Context) =
         ExoPlayer.Builder(context, DefaultRenderersFactory(context).setEnableDecoderFallback(true)).build().apply {
             setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)

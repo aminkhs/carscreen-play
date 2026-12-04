@@ -32,7 +32,7 @@ Watch your phone's videos, video links and websites (including YouTube) on an **
 - **Collapsible buttons.** The **›** arrow hides the control buttons to free the right side of the screen. The **‹** arrow brings them back.
 - **Touch.** Tap the car screen to press buttons on the page. Use the pan (✥) button to scroll by dragging.
 - **Screenshot** of the car screen, saved to the phone's gallery.
-- **Media card next to the map.** See [Two Android Auto entries](#two-android-auto-entries).
+- **Side card next to Waze / Google Maps, like Spotify,** with a **live picture of the video** (1, 2 or 4 frames per second) and its sound. See [Two Android Auto entries](#two-android-auto-entries).
 
 **On the phone:**
 
@@ -48,9 +48,18 @@ Android Auto gives apps two different kinds of place, and this app uses both:
 | Entry | What Android Auto shows | Needed for |
 | --- | --- | --- |
 | **Video screen** (Car App Library, navigation-template surface) | The app draws the full car screen: video player, browser, side-by-side layout | Watching video / websites |
-| **Media entry** (Media3 `MediaLibraryService`) | Android Auto draws a standard music-style UI, including the small **card next to the map** in split screen | Listening while Google Maps / Waze is open |
+| **Media entry** (Media3 `MediaLibraryService`) | Android Auto draws a standard music-style UI, including the small **card next to Waze / Google Maps** in split screen, like Spotify | Video picture + sound next to your navigation app |
 
-The card next to the map is drawn by Android Auto itself. It can only show a cover image, a title and play/pause/next buttons, so **no app can show moving video in it**, music apps included. This app fills that card with the current video's sound, a still frame of the video as the cover image, and the controls. Both entries share one player, so you can switch between the full video screen and the map without interrupting playback.
+The card next to the map is drawn by Android Auto itself from a cover image, a title and play/pause/next buttons, the same as for Spotify. No app can put a real video surface there, so this app makes the picture move by **replacing the cover image with frames of the playing video**: 1, 2 (default) or 4 frames per second, or a still picture (*Display settings → Side card*). The sound plays normally. Expect a slideshow-like picture, not smooth video; how fast Android Auto redraws the card depends on the Android Auto version.
+
+How the picture moves between positions:
+
+| Where you are | Video picture |
+| --- | --- |
+| This app's screen | Full screen, or left / right side (40–70 %) |
+| Waze, Google Maps or another app (split screen) | Live frames in the side card |
+
+Both entries share one player, so switching between this app and your navigation app never interrupts playback. When you return to this app, the full video picture takes over again.
 
 ## Driving lock (public build)
 
@@ -64,11 +73,12 @@ The **public build** (the APK on the GitHub Releases page) always enforces this 
 | Location / GPS turned off | Audio only (fails closed) |
 | No GPS reading received yet (for example, parked underground) | Picture allowed |
 | GPS signal lost while driving (tunnel) | The last reading is kept, so the picture stays hidden |
+| **Side card** next to Waze / Maps | Live frames only with a GPS reading from the last 15 s at or below 30 km/h. Otherwise a speaker icon (fails closed, because the card is used while navigating). |
 
 Details:
 
 - **Speed source:** the phone's GPS (`LocationManager.GPS_PROVIDER`, one update per second). If the car reports its speed through Android Auto, that reading is used as well, and the higher of the two recent readings decides.
-- **What it covers:** the whole car screen, meaning the video player, the browser (including YouTube) and the side-by-side layout. The media card next to the map only ever shows a still cover image.
+- **What it covers:** the whole car screen (video player, browser including YouTube, side-by-side layout) and the live picture in the side card next to your navigation app.
 - **What it does not cover:** the phone's own screen. The lock is for the car display.
 - The rules live in `SpeedLockPolicy` and are covered by unit tests (`SpeedLockPolicyTest`).
 
@@ -118,7 +128,7 @@ Open **Android Auto Setup** and:
 - **Browser controls:** Back and Type in the top strip; zoom in, zoom out and reload on the right.
 - **Scrolling:** tap the pan (✥) button, then drag on the screen.
 - **Typing:** *Type* opens the car keyboard (usually available only while parked) and enters the text into the focused field on the page.
-- **Next to the map:** start a video, then open your navigation app. The media card shows the sound, the cover frame and the controls.
+- **Next to Waze / Google Maps:** start a video, then open your navigation app. The side card keeps the sound playing and shows the live picture and the controls. Open this app again to get the full picture back.
 
 ## Permissions
 
@@ -137,7 +147,7 @@ See [PRIVACY.md](PRIVACY.md).
 ## Known limitations
 
 - **Installing the video screen needs a workaround** (see [Installation](#installation)). Google could block this method in a future Android Auto update.
-- **The card next to the map cannot show moving video.** This is an Android Auto limitation.
+- **The side card next to Waze / Maps shows frames, not smooth video.** Android Auto only accepts a cover image there; the app swaps it 1–4 times per second. The real refresh rate depends on Android Auto and has not been measured in a car yet.
 - **The real Google Maps app cannot share the screen with the video screen.** Android Auto shows one full-screen app at a time; the side-by-side layout can show the Google Maps *website* instead.
 - **Google sign-in in the embedded browser:** the browser identifies as mobile Chrome (WebView marker removed) so that Google offers sign-in. Google may still refuse sign-in in embedded browsers at any time.
 - **DRM-protected video** (for example Netflix) may play black or not at all.

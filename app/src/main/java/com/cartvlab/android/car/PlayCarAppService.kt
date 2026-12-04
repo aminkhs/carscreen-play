@@ -33,6 +33,10 @@ class PlaySession : Session() {
         val store = EntryPointAccessors.fromApplication(carContext.applicationContext, CarEntryPoint::class.java).store()
         val controller = CarController(carContext, store)
         lifecycle.addObserver(object : DefaultLifecycleObserver {
+            // Android Auto stops the session when another app (e.g. Waze, Google Maps) takes the screen;
+            // the video picture then moves to the side card next to that app.
+            override fun onStart(owner: LifecycleOwner) { controller.setVisible(true) }
+            override fun onStop(owner: LifecycleOwner) { controller.setVisible(false) }
             override fun onDestroy(owner: LifecycleOwner) { controller.release() }
         })
         return MainCarScreen(carContext, controller)

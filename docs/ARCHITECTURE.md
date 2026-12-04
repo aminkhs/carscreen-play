@@ -10,7 +10,8 @@ Kotlin, Jetpack Compose (Material 3), Hilt, Coroutines / StateFlow, DataStore, M
   - `CarSurfaceRenderer`: car `Surface` → `VirtualDisplay` → `Presentation`. Handles touch injection, the visible-area padding, the opaque overlay and screenshots.
   - `CarScreens`: templates. `MainCarScreen` (`NavigationTemplate` with collapsible strips), `MenuScreen`, `DisplaySettingsScreen`, `VideoLibraryScreen`, `InputScreen` (`SearchTemplate`).
   - `CarMedia`: `CarVideoPlayer` (`PlayerView` on the shared player) and `CarBrowser` (car `WebView`).
-  - `SharedPlayer`: the one ExoPlayer for the whole process, with video-frame cover art.
+  - `SharedPlayer`: the one ExoPlayer for the whole process, with video-frame cover art. Decides which `PlayerView` shows the picture (car screen first, else the side card).
+  - `LiveCover` / `LiveCoverPlayer`: hidden 480×270 virtual display that turns playback into JPEG frames, and the session player that reports them as cover art for the side card.
   - `CarMediaService`: Media3 `MediaLibraryService`, which provides the browse tree and the card next to the map.
   - `SpeedGuard` / `SpeedLockPolicy`: the GPS (and car sensor) driving lock.
   - `CarDisplay` / `CarDisplayPrefs`: display settings shared live between the phone and the car.

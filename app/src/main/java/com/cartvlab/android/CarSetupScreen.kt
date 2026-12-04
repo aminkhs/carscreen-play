@@ -79,6 +79,9 @@ fun installSource(context: Context): InstallSource = runCatching {
             choices("Video position", CarLayout.entries, display.layout, { it.label }) { v -> update { it.copy(layout = v) } }
             if (display.layout != CarLayout.FULL)
                 choices("Video width", CarDisplay.PANEL_SIZES, display.panelPercent, { "$it%" }) { v -> update { it.copy(panelPercent = v) } }
+            choices("Side card next to Waze / Maps", CarDisplay.CARD_RATES, display.cardFps, { CarDisplay.cardLabel(it) }) { v -> update { it.copy(cardFps = v) } }
+            Text("Live picture in the small card beside your navigation app (Android Auto updates it like album art, so it is not smooth video).",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             choices("Picture", CarFit.entries, display.fit, { it.label }) { v -> update { it.copy(fit = v) } }
             Text(display.fit.hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (display.layout != CarLayout.FULL)

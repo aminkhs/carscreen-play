@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-03
+
+### Added
+- **Live video picture in the side card next to Waze / Google Maps** (Android Auto split screen, like Spotify). The card's cover image is replaced with frames of the playing video at 1, 2 (default) or 4 fps, or a still picture. The sound keeps playing.
+- The video picture moves automatically: full screen or left / right inside the app, and into the side card when you switch to your navigation app.
+- *Side card* setting on the car (*Display settings*) and on the phone (*Android Auto Setup*).
+
+### Safety
+- Driving lock also covers the side card. In the public build, live frames are shown only with a GPS reading from the last 15 s at or below 30 km/h; otherwise the card shows a speaker icon.
+
+### Fixed
+- Instrumented tests: dashboard scrolling and the new header text.
+
 ## [1.0.0] - 2026-11-18
 
 First public release.
@@ -24,4 +37,5 @@ First public release.
 ### Earlier development versions (0.1 – 0.5, unreleased)
 - Phone player (Media3, subtitles, playlists), MediaProjection mirroring lab with an experimental LAN receiver, diagnostics export, and an embedded browser.
 
+[1.1.0]: ../../releases/tag/v1.1.0
 [1.0.0]: ../../releases/tag/v1.0.0

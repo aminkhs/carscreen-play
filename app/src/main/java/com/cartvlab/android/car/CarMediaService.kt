@@ -20,6 +20,8 @@ import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
 // ---- Phone video library (shared by the car screen and the media service) ------------------------
@@ -51,22 +53,78 @@ fun queryPhoneVideos(context: Context, limit: Int): List<CarVideo> {
 const val TEST_VIDEO_URI = "asset:///test-pattern.mp4"
 
 /**
- * Android Auto media app. Its "now playing" card appears in the small panel next to the map,
- * like music apps, with the current video's audio, a frame of the video as cover art and controls.
- * Android Auto draws that card itself, so it cannot show moving video.
+ * Android Auto media app, like Spotify: its "now playing" card sits in the side panel next to
+ * Waze / Google Maps with the video's sound and controls. Android Auto draws that card itself from
+ * the cover image, so the live picture is made by replacing the cover with video frames
+ * ([LiveCover], a few frames per second, set in Display settings).
+ *
+ * Driving lock: in the public build (or when turned on in the personal build) the card shows a
+ * speaker icon instead of frames above 30 km/h, and also whenever no fresh GPS speed reading is
+ * available — the side card is mostly used while navigating, so it fails closed.
  */
 class CarMediaService : MediaLibraryService() {
     private var session: MediaLibrarySession? = null
+    private lateinit var coverPlayer: LiveCoverPlayer
+    private var liveCover: LiveCover? = null
+    private var guard: SpeedGuard? = null
+    private val scope = kotlinx.coroutines.MainScope()
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private var display = CarDisplay()
+    private val audioOnlyCover by lazy { LiveCover.audioOnlyCover(this) }
+    private val itemListener = object : androidx.media3.common.Player.Listener {
+        // New video: drop the old frame so the new video's still cover shows until live frames arrive.
+        override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) { if (!locked()) coverPlayer.setCover(null) }
+    }
+    private val ticker = object : Runnable {
+        override fun run() { refresh(); main.postDelayed(this, 2_000) }
+    }
 
     override fun onCreate() {
         super.onCreate()
-        session = MediaLibrarySession.Builder(this, SharedPlayer.get(this), LibraryCallback(this)).setId("carscreen-play").build()
+        val player = SharedPlayer.get(this)
+        coverPlayer = LiveCoverPlayer(player)
+        player.addListener(itemListener)
+        session = MediaLibrarySession.Builder(this, coverPlayer, LibraryCallback(this)).setId("carscreen-play").build()
+        liveCover = LiveCover(this) { jpeg -> if (!locked()) coverPlayer.setCover(jpeg) }
+        guard = SpeedGuard(this, null) { refresh() }
+        scope.launch {
+            val store = EntryPointAccessors.fromApplication(applicationContext, CarEntryPoint::class.java).store()
+            CarDisplayPrefs.load(store)
+            CarDisplayPrefs.state.collect { display = it; refresh() }
+        }
+        main.post(ticker)
+    }
+
+    private fun lockEnforced() = com.cartvlab.android.BuildConfig.DRIVING_LOCK || display.safetyLock
+
+    /** Side card must not show moving pictures: moving above the limit, or speed unknown / stale. */
+    private fun locked(): Boolean {
+        if (!lockEnforced()) return false
+        val g = guard ?: return true
+        val age = g.readingAgeMs()
+        return g.state != LockState.CLEAR || age == null || age > STALE_READING_MS
+    }
+
+    private fun refresh() {
+        val g = guard ?: return
+        if (lockEnforced()) g.start() else g.stop()
+        val cover = liveCover ?: return
+        when {
+            locked() -> { cover.stop(); coverPlayer.setCover(audioOnlyCover) }
+            display.cardFps > 0 -> cover.setRate(display.cardFps)
+            else -> { cover.stop(); coverPlayer.setCover(null) }
+        }
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = session
 
     override fun onDestroy() {
-        // The player is shared with the car screen; only the session is released here.
+        // The player is shared with the car screen; only the session and the live cover are released here.
+        main.removeCallbacksAndMessages(null)
+        scope.cancel()
+        guard?.stop(); guard = null
+        liveCover?.release(); liveCover = null
+        SharedPlayer.get(this).removeListener(itemListener)
         session?.release()
         session = null
         super.onDestroy()
@@ -152,6 +210,8 @@ class CarMediaService : MediaLibraryService() {
     }
 
     private companion object {
+        // Without a speed reading this recent, the side card stays on the speaker icon (driving lock on).
+        const val STALE_READING_MS = 15_000L
         const val ROOT = "root"
         const val VIDEOS = "videos"
         const val PLAYLIST = "playlist"

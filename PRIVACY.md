@@ -4,7 +4,7 @@ CarScreen Play has **no servers, no accounts, no analytics, no ads and no tracki
 
 | Data | How it is used | Stored | Leaves the phone |
 | --- | --- | --- | --- |
-| **Location (GPS)** | Only to calculate speed for the driving lock, while the Android Auto video screen is open (public build), or when you turn the lock on (personal build) | No, only the latest speed is kept in memory | No |
+| **Location (GPS)** | Only to calculate speed for the driving lock, while the Android Auto video screen or the side card is in use (public build), or when you turn the lock on (personal build) | No, only the latest speed is kept in memory | No |
 | **Car speed** (if the car provides it) | Second speed source for the driving lock | No | No |
 | **Videos on the phone** | Listed and played on request | No copies are made. The app playlist and playback positions are kept in the app's private storage. | No |
 | **Websites, YouTube and Google sign-in** | Loaded in the app's WebView. You type your password on Google's page; the app never reads it. | Cookies and site data in the app's private WebView storage. Delete them with *Clear embedded browsing data*. | Only to the websites you open, as in any browser |

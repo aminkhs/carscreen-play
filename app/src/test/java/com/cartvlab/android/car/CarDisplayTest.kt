@@ -5,12 +5,12 @@ import org.junit.Test
 
 class CarDisplayTest {
     @Test fun roundTripsAllFields() {
-        val d = CarDisplay(CarLayout.RIGHT, 60, CarFit.CROP, browserBeside = true, buttonsHidden = true)
+        val d = CarDisplay(CarLayout.RIGHT, 60, CarFit.CROP, browserBeside = true, buttonsHidden = true, safetyLock = true, cardFps = 4)
         assertEquals(d, CarDisplay.decode(d.encode()))
     }
     @Test fun badOrMissingValuesFallBackToDefaults() {
         assertEquals(CarDisplay(), CarDisplay.decode(null))
-        assertEquals(CarDisplay(), CarDisplay.decode("layout=SIDEWAYS;panel=999;fit=?;junk"))
+        assertEquals(CarDisplay(), CarDisplay.decode("layout=SIDEWAYS;panel=999;fit=?;card=7;junk"))
     }
     @Test fun cyclesWrapAround() {
         assertEquals(CarLayout.FULL, CarLayout.entries.after(CarLayout.LEFT))

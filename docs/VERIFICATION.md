@@ -1,44 +1,33 @@
-# Verification: version 1.0.0 (2026-11-18)
+# Verification: version 1.1.0 (2026-12-03)
 
 This file records checks that were actually run. No physical phone, Android Auto head unit or car was available.
 
 ## Build
 
 - Gradle 9.4.1, AGP 9.2.1, JDK 17, compile / target API 37, minimum API 29.
-- `assembleGithubRelease`, `assemblePersonalRelease`, `assembleGithubDebug`: **BUILD SUCCESSFUL** (including lint-vital checks for release).
-- Both release APKs are verified with `apksigner` (v2 scheme). Certificate SHA-256: `60f973bfc9d627a4190e3ddb5ac88e6608f01a03fe6f7847984455b71061a9fb`.
+- `assembleGithubRelease`, `assemblePersonalRelease`: **BUILD SUCCESSFUL** (including lint-vital checks).
+- Both release APKs are verified with `apksigner` (v2). Certificate SHA-256 `60f973bfc9d627a4190e3ddb5ac88e6608f01a03fe6f7847984455b71061a9fb`, the same as 1.0.0.
 
-## Unit tests: 28 passed, 0 failed
+## Unit tests: 28 tests, all passed
 
-| Suite | Tests |
-| --- | --- |
-| `SpeedLockPolicyTest` (30 km/h limit, 10 s release, stale readings, fail closed) | 7 |
-| `CarDisplayTest` (settings storage, cycling) | 3 |
-| `CapabilityPolicyTest` | 3 |
-| `BrowserUrlPolicyTest` | 4 |
-| `BoundedInputTest` | 3 |
-| `MirrorProtocolTest` | 4 |
-| `PlaylistParserTest` | 4 |
+`SpeedLockPolicyTest` (7), `CarDisplayTest` (3, including the side-card rate), `CapabilityPolicyTest` (3), `BrowserUrlPolicyTest` (4), `BoundedInputTest` (3), `MirrorProtocolTest` (4), `PlaylistParserTest` (4). The app-module suites pass in both flavors (38 runs in total).
 
-The app-module suites pass in both the `github` and the `personal` flavor.
+## Instrumented tests (Android 17 AOSP emulator, x86_64): 8 of 8 passed (github flavor)
 
-## Instrumented tests (Android 17 AOSP emulator, x86_64): 6 of 7 passed
+The emulator was started with `-gpu swiftshader_indirect -feature -HardwareDecoder`. Its host-accelerated video decoders (`c2.goldfish.*`) fail on this machine; Android's software decoders work.
 
-Passed: dashboard + Android Auto entry points registered (`CarAppService` in the navigation category, and `MediaBrowserService`), screen capture consent / frames / stop, browser JavaScript / navigation / rotation, HTML5 video fullscreen and pause, Google sign-in loading inside the WebView (no `; wv` in the user agent) and clearing cookies.
-
-Failed: `bundledVideoRendersThenPausesAndSeeks`. The emulator's H.264 decoder reported `MediaCodecVideoRenderer error` (Codec2 BufferPool errors). **The previous build (0.2.0, without any of these changes) fails the same way on the same emulator session**, so this is an emulator decoder problem, not a regression. The same test passed on 2026-11-16 with a different emulator session.
-
-## Manual emulator checks
-
-- Release APKs of both flavors install side by side (`com.cartvlab.android` and `com.cartvlab.android.personal`), and both register the car app service and the media service.
-- *Android Auto Setup* shows the install source correctly (adb install → red), the display settings, "Driving lock: always on" (github) and the optional lock switch (personal).
-- Display settings persist across app restarts.
-- The phone Screenshot button saves a correct PNG to `Pictures/CarScreen Play`.
+- Dashboard + Android Auto entry points registered (car app service, media browser service).
+- Bundled MP4 decodes, pauses and seeks.
+- Screen capture consent, frames and stop.
+- Browser: JavaScript, navigation, rotation, HTML5 fullscreen, Google sign-in inside the WebView, cookie clearing.
+- **Side card (`SideCardInstrumentedTest`)**, connecting with a Media3 `MediaBrowser` the way Android Auto does:
+  - Personal flavor (lock off), 2 fps, 7 s of playback: **11 distinct live cover frames** (H.264 bundled clip) and **12** (VP9 clip).
+  - GitHub flavor: exactly **one** cover, the speaker icon. The emulator has no GPS reading, so the lock fails closed as designed.
 
 ## Not verified (needs a real phone with Android Auto and a car)
 
-- The video screen appearing in the Android Auto launcher after a KingInstaller install.
-- Rendering on the car screen, touch / pan / zoom, collapsible buttons, side-by-side layouts, picture modes and the car screenshot.
-- The media card next to the map, including the cover frame.
-- The driving lock with real GPS while driving, and the car speed sensor.
+- How often Android Auto actually redraws the side card when its cover changes 1–4 times per second.
+- The video picture moving between the car screen and the side card when you switch to Waze / Google Maps and back.
+- The video screen appearing in the launcher after a KingInstaller install; car-screen rendering, touch, layouts and screenshots.
+- The driving lock with real GPS while driving; the car speed sensor.
 - Google / YouTube sign-in with a real account.

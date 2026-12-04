@@ -55,12 +55,12 @@ class SpeedLockPolicy {
  * Measures speed with the phone's GPS (and the car's speed sensor when Android Auto provides it)
  * and reports a [LockState] once per second and on every new reading.
  */
-class SpeedGuard(private val carContext: CarContext, private val onChange: (LockState) -> Unit) {
+class SpeedGuard(private val context: android.content.Context, private val carContext: CarContext?, private val onChange: (LockState) -> Unit) {
     private class Sample(val kmh: Float, val atMs: Long)
 
     private val handler = Handler(Looper.getMainLooper())
     private val policy = SpeedLockPolicy()
-    private val locationManager = carContext.getSystemService(LocationManager::class.java)
+    private val locationManager = context.getSystemService(LocationManager::class.java)
     private var gpsListener: LocationListener? = null
     private var carListener: OnCarDataAvailableListener<Speed>? = null
     private var lastFix: Location? = null
@@ -75,6 +75,10 @@ class SpeedGuard(private val carContext: CarContext, private val onChange: (Lock
     /** Last measured speed in km/h, or null before the first reading. */
     var speedKmh: Float? = null
         private set
+    private var lastReadingAt = 0L
+
+    /** Milliseconds since the last speed reading, or null if none arrived since [start]. */
+    fun readingAgeMs(): Long? = if (lastReadingAt == 0L) null else SystemClock.elapsedRealtime() - lastReadingAt
 
     private val ticker = object : Runnable {
         override fun run() { evaluate(); if (running) handler.postDelayed(this, 1000) }
@@ -93,23 +97,24 @@ class SpeedGuard(private val carContext: CarContext, private val onChange: (Lock
         handler.removeCallbacksAndMessages(null)
         gpsListener?.let { runCatching { locationManager.removeUpdates(it) } }
         gpsListener = null
-        carListener?.let { l -> runCatching { carContext.getCarService(CarHardwareManager::class.java).carInfo.removeSpeedListener(l) } }
+        carListener?.let { l -> runCatching { carContext!!.getCarService(CarHardwareManager::class.java).carInfo.removeSpeedListener(l) } }
         carListener = null
-        gps = null; car = null; lastFix = null; speedKmh = null
+        gps = null; car = null; lastFix = null; speedKmh = null; lastReadingAt = 0L
         policy.reset()
         update(LockState.CLEAR)
     }
 
     private fun hasLocationPermission() =
-        ContextCompat.checkSelfPermission(carContext, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
     private fun locationOn() = runCatching { locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) }.getOrDefault(false)
 
     private fun askPermissionsOnce() {
         if (asked) return
         asked = true
+        val host = carContext ?: return // only the car screen can ask; the media service cannot show a prompt
         runCatching {
-            carContext.requestPermissions(listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, CAR_SPEED)) { granted, _ ->
+            host.requestPermissions(listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, CAR_SPEED)) { granted, _ ->
                 if (Manifest.permission.ACCESS_FINE_LOCATION in granted) startGps()
                 if (CAR_SPEED in granted) startCarSpeed()
                 evaluate()
@@ -135,21 +140,24 @@ class SpeedGuard(private val carContext: CarContext, private val onChange: (Lock
         }
         lastFix = location
         if (kmh != null) gps = Sample(kmh, SystemClock.elapsedRealtime())
+        lastReadingAt = SystemClock.elapsedRealtime()
         evaluate()
     }
 
     /** The car's own speed sensor, if the car and Android Auto provide it (optional extra source). */
     private fun startCarSpeed() {
         if (carListener != null || !running) return
+        val host = carContext ?: return // car speed sensor needs a car session
         val listener = OnCarDataAvailableListener<Speed> { speed ->
             val value = speed.rawSpeedMetersPerSecond
             if (value.status == CarValue.STATUS_SUCCESS) {
                 car = Sample(abs(value.value ?: 0f) * 3.6f, SystemClock.elapsedRealtime())
+                lastReadingAt = SystemClock.elapsedRealtime()
                 evaluate()
             }
         }
         try {
-            carContext.getCarService(CarHardwareManager::class.java).carInfo.addSpeedListener(ContextCompat.getMainExecutor(carContext), listener)
+            host.getCarService(CarHardwareManager::class.java).carInfo.addSpeedListener(ContextCompat.getMainExecutor(host), listener)
             carListener = listener
         } catch (e: SecurityException) {
             askPermissionsOnce()

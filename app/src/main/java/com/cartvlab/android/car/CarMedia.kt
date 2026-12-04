@@ -44,8 +44,8 @@ class CarVideoPlayer(context: Context, private val changed: () -> Unit) {
     var resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
         private set
 
+    /** The car-screen view. It gets the picture only while [showOnCarScreen] is true. */
     fun view(ctx: Context): PlayerView = view ?: PlayerView(ctx).also {
-        it.player = player
         it.useController = true
         it.controllerShowTimeoutMs = 3500
         it.controllerHideOnTouch = true
@@ -72,10 +72,16 @@ class CarVideoPlayer(context: Context, private val changed: () -> Unit) {
         view?.resizeMode = mode
     }
     val title: String get() = player.mediaMetadata.title?.toString().orEmpty()
+    /** Car screen visible with the video on it → take the picture; otherwise hand it to the side card. */
+    fun showOnCarScreen(show: Boolean) {
+        val v = view ?: return
+        if (show) SharedPlayer.claimVideo(v, SharedPlayer.PRIORITY_CAR_SCREEN) else SharedPlayer.releaseVideo(v)
+    }
+
     /** Car session ended: detach from the screen. The shared player stays alive for the media card. */
     fun release() {
         player.removeListener(listener)
-        view?.player = null
+        view?.let { SharedPlayer.releaseVideo(it) }
         view = null
     }
 }

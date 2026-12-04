@@ -26,7 +26,7 @@ class CarController(val carContext: CarContext, private val store: SettingsStore
     private val listeners = mutableSetOf<() -> Unit>()
     private var videoPlayer: CarVideoPlayer? = null
     private var carBrowser: CarBrowser? = null
-    private val guard = SpeedGuard(carContext) { state -> onLockState(state) }
+    private val guard = SpeedGuard(carContext, carContext) { state -> onLockState(state) }
     private val scope = MainScope()
 
     /** Car screen display settings (position, panel size, crop / full size, buttons hidden, safety lock). */
@@ -85,6 +85,7 @@ class CarController(val carContext: CarContext, private val store: SettingsStore
     private fun videoContent(ctx: Context): View {
         val settings = display // note: inside View.apply{}, `display` would mean View.getDisplay()
         val playerView = video.view(ctx).also { detach(it) }
+        main.post { updateVideoOwner() } // after the view is attached
         if (settings.layout == CarLayout.FULL) return playerView
         val other: View = if (settings.browserBeside) {
             browser.also { b -> if (b.web.url == null) b.open(MAPS_URL) }.web.also { detach(it) }
@@ -111,6 +112,7 @@ class CarController(val carContext: CarContext, private val store: SettingsStore
         carBrowser?.pauseMedia()
         mode = CarMode.VIDEO
         renderer.setContent { ctx -> videoContent(ctx) }
+        updateVideoOwner()
         notifyChanged()
     }
 
@@ -124,6 +126,7 @@ class CarController(val carContext: CarContext, private val store: SettingsStore
         mode = CarMode.BROWSER
         val b = browser
         renderer.setContent { b.web }
+        updateVideoOwner()
         if (url != null) b.open(url) else if (b.web.url == null) b.open(com.cartvlab.browser.BrowserUrlPolicy.YOUTUBE)
         notifyChanged()
     }
@@ -133,6 +136,7 @@ class CarController(val carContext: CarContext, private val store: SettingsStore
         carBrowser?.pauseMedia()
         mode = CarMode.HOME
         renderer.setContent(null)
+        updateVideoOwner()
         notifyChanged()
     }
 
@@ -145,6 +149,16 @@ class CarController(val carContext: CarContext, private val store: SettingsStore
     fun hasVideoPermission(): Boolean = hasVideoPermission(carContext)
     val videoPermission: String get() = videoPermission()
     fun phoneVideos(limit: Int): List<CarVideo> = queryPhoneVideos(carContext, limit)
+
+    // ---- Car screen visibility (session started / stopped by Android Auto) ----
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private var visible = true
+
+    /** Android Auto shows (true) or hides (false, e.g. Waze opened) this app. */
+    fun setVisible(show: Boolean) { visible = show; updateVideoOwner() }
+
+    /** The car screen takes the picture only while it is visible and in video mode; otherwise the side card gets it. */
+    private fun updateVideoOwner() { videoPlayer?.showOnCarScreen(visible && mode == CarMode.VIDEO) }
 
     fun release() {
         scope.cancel()

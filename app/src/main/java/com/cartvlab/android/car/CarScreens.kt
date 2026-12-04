@@ -149,6 +149,9 @@ class DisplaySettingsScreen(carContext: CarContext, private val c: CarController
             .addItem(row("Picture: ${d.fit.label}", d.fit.hint) {
                 c.updateDisplay { it.copy(fit = CarFit.entries.after(it.fit)) }
             })
+            .addItem(row("Side card: ${CarDisplay.cardLabel(d.cardFps)}", "Live picture in the card next to Waze / Maps") {
+                c.updateDisplay { it.copy(cardFps = CarDisplay.CARD_RATES.after(it.cardFps)) }
+            })
             .addItem(toggle("Browser on the other side", "Show a website (e.g. Google Maps) next to the video", d.browserBeside) { on ->
                 c.updateDisplay { it.copy(browserBeside = on) }
             })

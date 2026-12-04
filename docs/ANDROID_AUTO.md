@@ -34,7 +34,17 @@ The template's action strips (at most 4 buttons each) carry the controls. Text i
 - A browse tree: *Phone videos*, *App playlist*, *Test video*.
 - A media session on the **same ExoPlayer** that the video screen uses (`SharedPlayer`).
 
-In Android Auto's split-screen layout, the small panel beside the navigation app shows the active media session. Android Auto renders that card itself, from metadata only: title, artwork and transport controls. **Apps cannot draw into it, so moving video is impossible there.** `SharedPlayer` adds a still video frame (taken with `MediaMetadataRetriever` at about 3 s) as artwork, so the card shows a picture of the current video.
+In Android Auto's split-screen layout, the small panel beside the navigation app (Waze, Google Maps) shows the active media session, as for Spotify. Android Auto renders that card itself, from metadata only: title, artwork and transport controls. Apps cannot put a video surface into it.
+
+**Live picture.** The media session is given a `LiveCoverPlayer` (a Media3 `ForwardingPlayer`) whose `getMediaMetadata()` returns the newest video frame as `artworkData`; each new frame is announced with `onMediaMetadataChanged`, so Android Auto redraws the card. Frames come from `LiveCover`:
+
+1. A hidden 480×270 `VirtualDisplay` backed by an `ImageReader` (RGBA).
+2. A `Presentation` on it hosts a `PlayerView` attached to the shared player.
+3. Frames are taken at the chosen rate (1, 2 or 4 fps), JPEG-encoded and set as the cover.
+
+A player draws to one surface at a time, so `SharedPlayer` hands the picture to one view: the car-screen `PlayerView` while this app is visible in video mode (priority), otherwise the hidden side-card view. `PlaySession` reports visibility from the car session's start / stop, which Android Auto triggers when you switch to Waze or Maps and back.
+
+Before live frames arrive, `SharedPlayer` sets a still frame (taken with `MediaMetadataRetriever` at about 3 s) as the cover.
 
 ## 3. Why the app may not appear in the Android Auto launcher
 
@@ -70,7 +80,7 @@ See the table in the [README](../README.md#driving-lock-public-build). Implement
 - `SpeedLockPolicy`: pure rules (30 km/h limit, 10 s release delay, fail closed without permission or with location off). Unit tested.
 - `SpeedGuard`: GPS updates every second (with speed computed from consecutive fixes if a fix has no speed), the optional car speed sensor, and a 1 s re-evaluation tick.
 - `CarController.onLockState`: covers the car screen with an opaque audio-only overlay. The content keeps running underneath, so sound continues.
-
+- `CarMediaService`: for the side card, live frames are shown only when the lock is satisfied **and** a speed reading arrived within the last 15 s (`STALE_READING_MS`); otherwise the cover is a speaker icon. This is stricter than the car screen because the card is used while navigating, and Android may not deliver GPS to a background media service.
 `BuildConfig.DRIVING_LOCK` is `true` in the `github` flavor (always on) and `false` in the `personal` flavor (user setting, off by default).
 
 ## 5. Display settings
