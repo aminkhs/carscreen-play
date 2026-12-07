@@ -197,9 +197,9 @@ Without `keystore.properties`, release APKs are built unsigned.
 | Flavor | Application ID | App name | Driving lock |
 | --- | --- | --- | --- |
 | `github` | `com.cartvlab.android` | CarScreen Play | Always on (`BuildConfig.DRIVING_LOCK = true`) |
-| `personal` | `com.cartvlab.android.personal` | CarScreen Personal | Optional setting, off by default |
+| `personal` | `com.cartvlab.android` | Android Auto Play | Optional setting, off by default |
 
-The two flavors have different application IDs, so both can be installed side by side.
+Both flavors share `com.cartvlab.android` so the personal build updates directly over existing `Android Auto Play` installs.
 
 ## Project structure
 

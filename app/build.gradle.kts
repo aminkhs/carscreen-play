@@ -34,13 +34,13 @@ android {
             buildConfigField("boolean", "DRIVING_LOCK", "true")
             resValue("string", "app_name", "CarScreen Play")
         }
-        // Personal build: no forced driving lock (optional setting). Installs next to the GitHub build.
+        // Personal build: no forced driving lock (optional setting). Uses the original Android Auto Play
+        // application ID and label so it updates directly over existing Android Auto Play installs.
         create("personal") {
             dimension = "distribution"
-            applicationIdSuffix = ".personal"
             versionNameSuffix = "-personal"
             buildConfigField("boolean", "DRIVING_LOCK", "false")
-            resValue("string", "app_name", "CarScreen Personal")
+            resValue("string", "app_name", "Android Auto Play")
         }
     }
 
