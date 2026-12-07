@@ -5,7 +5,7 @@ enum class CapabilityStatus {
 }
 data class Capability(val name: String, val status: CapabilityStatus, val evidence: String)
 data class Settings(
-    val theme: String = "Dark",
+    val theme: String = "Light",
     val quality: Int = 1080,
     val mirrorHeight: Int = 720,
     val mirrorFps: Int = 30,

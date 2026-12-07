@@ -76,7 +76,13 @@ class CarController(val carContext: CarContext, private val store: SettingsStore
     }
 
     val video: CarVideoPlayer
-        get() = videoPlayer ?: CarVideoPlayer(carContext) { notifyChanged() }.also {
+        get() = videoPlayer ?: CarVideoPlayer(
+            context = carContext,
+            changed = { notifyChanged() },
+            onError = { code ->
+                androidx.car.app.CarToast.makeText(carContext, "Playback error ($code)", androidx.car.app.CarToast.LENGTH_LONG).show()
+            }
+        ).also {
             it.setResizeMode(display.fit.resizeMode)
             videoPlayer = it
         }
@@ -103,12 +109,20 @@ class CarController(val carContext: CarContext, private val store: SettingsStore
     private fun detach(view: View) { (view.parent as? ViewGroup)?.removeView(view) }
 
     val browser: CarBrowser
-        get() = carBrowser ?: run {
+        get() {
+            val existing = carBrowser
+            if (existing != null && !existing.crashed) return existing
+            val resumeUrl = existing?.lastUrl
+            existing?.release()
             val ctx = renderer.viewContext ?: carContext
-            CarBrowser(ctx, { renderer.showFullscreen(it) }, { notifyChanged() }).also { carBrowser = it }
+            return CarBrowser(ctx, { renderer.showFullscreen(it) }, { notifyChanged() }).also { fresh ->
+                carBrowser = fresh
+                if (!resumeUrl.isNullOrBlank()) fresh.open(resumeUrl)
+            }
         }
 
     fun showVideo() {
+        carBrowser?.exitFullscreen()
         carBrowser?.pauseMedia()
         mode = CarMode.VIDEO
         renderer.setContent { ctx -> videoContent(ctx) }
@@ -133,6 +147,7 @@ class CarController(val carContext: CarContext, private val store: SettingsStore
 
     fun showHome() {
         videoPlayer?.player?.pause()
+        carBrowser?.exitFullscreen()
         carBrowser?.pauseMedia()
         mode = CarMode.HOME
         renderer.setContent(null)

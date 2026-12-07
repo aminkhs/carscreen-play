@@ -30,11 +30,19 @@ data class CarVideo(val uri: String, val title: String) {
 }
 
 /** PlayerView on the car screen, driving the process-wide [SharedPlayer] (also used by the media card). */
-class CarVideoPlayer(context: Context, private val changed: () -> Unit) {
+class CarVideoPlayer(
+    context: Context,
+    private val changed: () -> Unit,
+    private val onError: ((String) -> Unit)? = null
+) {
     val player: ExoPlayer = SharedPlayer.get(context)
     private val listener = object : Player.Listener {
         override fun onIsPlayingChanged(isPlaying: Boolean) { changed() }
-        override fun onPlayerError(error: PlaybackException) { lastError = error.errorCodeName; changed() }
+        override fun onPlayerError(error: PlaybackException) {
+            lastError = error.errorCodeName
+            onError?.invoke(error.errorCodeName)
+            changed()
+        }
         override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) { lastError = null; changed() }
     }
     init { player.addListener(listener) }
@@ -65,7 +73,15 @@ class CarVideoPlayer(context: Context, private val changed: () -> Unit) {
         player.play()
     }
 
-    fun toggle() { if (player.isPlaying) player.pause() else { if (player.playbackState == Player.STATE_IDLE) player.prepare(); player.play() } }
+    fun toggle() {
+        if (player.isPlaying) {
+            player.pause()
+        } else {
+            if (player.playbackState == Player.STATE_IDLE) player.prepare()
+            else if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+            player.play()
+        }
+    }
     fun seekBy(ms: Long) { player.seekTo((player.currentPosition + ms).coerceAtLeast(0)) }
     fun setResizeMode(mode: Int) {
         resizeMode = mode
@@ -107,7 +123,10 @@ class CarBrowser(context: Context, private val fullscreen: (View?) -> Unit, priv
         webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
                 !BrowserUrlPolicy.isWebUrl(request.url.toString())
-            override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) { changed() }
+            override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
+                if (!url.isNullOrBlank()) lastUrl = url
+                changed()
+            }
             override fun onPageFinished(view: WebView, url: String?) { CookieManager.getInstance().flush(); changed() }
             override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: android.net.http.SslError) { handler.cancel() }
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
@@ -126,9 +145,12 @@ class CarBrowser(context: Context, private val fullscreen: (View?) -> Unit, priv
     }
     var crashed = false
         private set
+    var lastUrl: String? = null
+        private set
 
     fun open(input: String) {
         val url = runCatching { BrowserUrlPolicy.normalize(input) }.getOrNull() ?: return
+        lastUrl = url
         exitFullscreen()
         web.loadUrl(url)
     }
@@ -155,7 +177,10 @@ class CarBrowser(context: Context, private val fullscreen: (View?) -> Unit, priv
         val js = """
             (function(t){
               var e=document.activeElement;
-              if(!e||e===document.body){return false;}
+              if(!e||e===document.body||!(e.isContentEditable||e.tagName==='INPUT'||e.tagName==='TEXTAREA')){
+                var fallback=document.querySelector('input[type="search"]:not([disabled]),input[name="search_query"]:not([disabled]),input[type="text"]:not([disabled]),input:not([type]):not([disabled]),textarea:not([disabled])');
+                if(fallback){fallback.focus();e=fallback;}else{return false;}
+              }
               if(e.isContentEditable){document.execCommand('insertText',false,t);return true;}
               var proto=Object.getPrototypeOf(e);var d=Object.getOwnPropertyDescriptor(proto,'value');
               var v=(e.value||'')+t; if(d&&d.set){d.set.call(e,v);}else{e.value=v;}

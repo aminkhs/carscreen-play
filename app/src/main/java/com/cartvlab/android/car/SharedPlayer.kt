@@ -26,7 +26,8 @@ import java.io.ByteArrayOutputStream
 object SharedPlayer {
     private var instance: ExoPlayer? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val thumbnailed = mutableSetOf<String>()
+    private val thumbnailCache = android.util.LruCache<String, ByteArray>(24)
+    private val pendingThumbnails = mutableSetOf<String>()
 
     fun get(context: Context): ExoPlayer = instance ?: build(context.applicationContext).also { instance = it }
 
@@ -75,15 +76,31 @@ object SharedPlayer {
     /** Adds a video frame as cover art, so the Android Auto media card shows a picture of the current video. */
     private fun addThumbnail(context: Context, player: ExoPlayer, item: MediaItem) {
         val uri = item.localConfiguration?.uri ?: return
-        if (item.mediaMetadata.artworkData != null || !thumbnailed.add(item.mediaId + uri)) return
-        scope.launch {
-            val jpeg = withContext(Dispatchers.IO) { frame(context, uri) } ?: return@launch
-            val index = (0 until player.mediaItemCount).firstOrNull { player.getMediaItemAt(it).localConfiguration?.uri == uri } ?: return@launch
-            val current = player.getMediaItemAt(index)
-            // Same URI: Media3 updates the metadata without re-preparing, so playback continues.
-            player.replaceMediaItem(index, current.buildUpon().setMediaMetadata(current.mediaMetadata.buildUpon()
-                .setArtworkData(jpeg, MediaMetadata.PICTURE_TYPE_FRONT_COVER).build()).build())
+        if (item.mediaMetadata.artworkData != null) return
+        val cacheKey = item.mediaId + "|" + uri
+        val cached = thumbnailCache.get(cacheKey)
+        if (cached != null) {
+            applyCover(player, uri, cached)
+            return
         }
+        if (!pendingThumbnails.add(cacheKey)) return
+        scope.launch {
+            try {
+                val jpeg = withContext(Dispatchers.IO) { frame(context, uri) } ?: return@launch
+                thumbnailCache.put(cacheKey, jpeg)
+                applyCover(player, uri, jpeg)
+            } finally {
+                pendingThumbnails.remove(cacheKey)
+            }
+        }
+    }
+
+    private fun applyCover(player: ExoPlayer, uri: Uri, jpeg: ByteArray) {
+        val index = (0 until player.mediaItemCount).firstOrNull { player.getMediaItemAt(it).localConfiguration?.uri == uri } ?: return
+        val current = player.getMediaItemAt(index)
+        // Same URI: Media3 updates the metadata without re-preparing, so playback continues.
+        player.replaceMediaItem(index, current.buildUpon().setMediaMetadata(current.mediaMetadata.buildUpon()
+            .setArtworkData(jpeg, MediaMetadata.PICTURE_TYPE_FRONT_COVER).build()).build())
     }
 
     private fun frame(context: Context, uri: Uri): ByteArray? = runCatching {

@@ -21,7 +21,7 @@ class AppStore(private val context: Context) : SettingsStore {
     private val data = context.store.data.catch { if (it is IOException) emit(emptyPreferences()) else throw it }
     override val settings = data.map { p ->
         Settings(
-            theme = p[stringPreferencesKey("theme")] ?: "Dark",
+            theme = p[stringPreferencesKey("theme")] ?: "Light",
             quality = p[intPreferencesKey("quality")] ?: 1080,
             mirrorHeight = p[intPreferencesKey("mirrorHeight")] ?: 720,
             mirrorFps = p[intPreferencesKey("mirrorFps")] ?: 30,

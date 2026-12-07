@@ -5,7 +5,13 @@ import androidx.media3.common.Player
 import com.cartvlab.core.model.Settings
 import kotlinx.coroutines.flow.StateFlow
 
-data class PlaybackState(val entries: List<PlaylistEntry> = emptyList(), val error: String? = null, val ready: Boolean = false)
+data class PlaybackState(
+    val entries: List<PlaylistEntry> = emptyList(),
+    val currentIndex: Int = 0,
+    val isPlaying: Boolean = false,
+    val error: String? = null,
+    val ready: Boolean = false
+)
 interface PlayerRepository {
     val player: Player
     val state: StateFlow<PlaybackState>

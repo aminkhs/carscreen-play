@@ -19,8 +19,13 @@ class BrowserActivity : ComponentActivity() {
         private set
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        @Suppress("DEPRECATION")
-        if (windowManager.defaultDisplay.displayId != Display.DEFAULT_DISPLAY) { finish(); return }
+        val currentDisplayId = if (android.os.Build.VERSION.SDK_INT >= 30) {
+            display?.displayId ?: Display.DEFAULT_DISPLAY
+        } else {
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay.displayId
+        }
+        if (currentDisplayId != Display.DEFAULT_DISPLAY) { finish(); return }
         enableEdgeToEdge()
         engine = BrowserController(this, savedInstanceState?.getBundle("browser"))
         val account = AndroidAccountBrowser(this)

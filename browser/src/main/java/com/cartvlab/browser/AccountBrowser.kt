@@ -15,7 +15,7 @@ class AndroidAccountBrowser(private val context: Context) : AccountBrowser {
         return runCatching {
             val provider = CustomTabsClient.getPackageName(context, null)
             val tab = CustomTabsIntent.Builder().setShowTitle(true)
-                .setDefaultColorSchemeParams(CustomTabColorSchemeParams.Builder().setToolbarColor(0xFF191F25.toInt()).build())
+                .setDefaultColorSchemeParams(CustomTabColorSchemeParams.Builder().setToolbarColor(0xFF161715.toInt()).build())
                 .setColorScheme(CustomTabsIntent.COLOR_SCHEME_DARK).build()
             if (provider != null) tab.intent.setPackage(provider)
             else {

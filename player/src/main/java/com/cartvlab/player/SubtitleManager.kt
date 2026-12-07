@@ -21,6 +21,8 @@ class SubtitleManager(private val context: Context) {
         val webvtt = name.endsWith(".vtt", true) || text.trimStart().startsWith("WEBVTT")
         require(webvtt || text.contains("-->")) { "Choose a valid SRT or WebVTT subtitle" }
         val directory = File(context.cacheDir, "subtitles").apply { mkdirs() }
+        // Prune stale temp subtitle files so cache stays bounded.
+        directory.listFiles()?.sortedByDescending { it.lastModified() }?.drop(10)?.forEach { runCatching { it.delete() } }
         val file = File.createTempFile("subtitle-", if (webvtt) ".vtt" else ".srt", directory)
         file.writeText(text, Charsets.UTF_8)
         return MediaItem.SubtitleConfiguration.Builder(Uri.fromFile(file))

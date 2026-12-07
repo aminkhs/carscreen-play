@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-07
+
+### Added
+- **KHS / Binusha Design System redesign** across all phone screens and car-screen overlays: calm off-white canvas (`#F5F5F2`), ink dark feature cards (`#161715`), primary lime CTAs (`#D4FA56`), pastel category cards (Mint, Butter, Sky, Lilac), and Light / Dark / System theme support.
+- **Offline Estedad typeface** (OFL-1.1, weights 400–800) bundled in `:core`.
+- **Rounded bottom navigation bar** (Home, Car Setup, Videos, Settings) and streamlined 7-module Home Bento grid.
+- **Live car-screen layout preview** inside *Android Auto Setup → Car screen display*.
+- **Individual permission status pills** (Video library, GPS location, Car speed) with automatic `ON_RESUME` refresh.
+- Active-track indicator in the phone player playlist and real filename resolution (`OpenableColumns.DISPLAY_NAME`) for local videos and URLs.
+
+### Fixed
+- **Car browser fullscreen stuck view:** switching from browser to video or home now calls `exitFullscreen()`.
+- **Car browser renderer crash recovery:** automatically recreates the car WebView and reloads the last URL after `onRenderProcessGone`.
+- **Car video replay & error feedback:** tapping Play after `STATE_ENDED` restarts from 0:00; playback exceptions show a `CarToast`.
+- **Car media service threading:** `CarMediaService.onGetChildren` now loads phone videos and the saved playlist on `Dispatchers.IO` instead of blocking the main thread.
+- **LiveCover & SharedPlayer stability:** synchronized `ImageReader` close against the worker thread; replaced unbounded thumbnail tracking set with a bounded `LruCache` so replayed videos retain cover art.
+- **Car browser typing fallback:** `CarBrowser.typeText` now falls back to focusing the visible search/text input if no element is focused.
+- **Phone player & ViewModel polish:** pruned temporary subtitle cache files, skipped redundant DataStore saves, moved diagnostics `refresh()` to `Dispatchers.IO`, replaced deprecated `defaultDisplay` APIs, and updated outdated split-screen copy in *Android Auto Setup*.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added
@@ -37,5 +56,6 @@ First public release.
 ### Earlier development versions (0.1 – 0.5, unreleased)
 - Phone player (Media3, subtitles, playlists), MediaProjection mirroring lab with an experimental LAN receiver, diagnostics export, and an embedded browser.
 
+[1.2.0]: ../../releases/tag/v1.2.0
 [1.1.0]: ../../releases/tag/v1.1.0
 [1.0.0]: ../../releases/tag/v1.0.0

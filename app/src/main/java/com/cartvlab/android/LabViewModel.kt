@@ -51,12 +51,22 @@ import javax.inject.Inject
             }
         }
         viewModelScope.launch {
-            while (isActive) { delay(5000); player.save() }
+            while (isActive) {
+                delay(5000)
+                if (player.player.isPlaying) player.save()
+            }
         }
     }
     fun refresh() {
-        facts.value = exporter.json(settings.value, displayId).getJSONObject("confirmedFacts").toString(2)
-        capabilities.value = exporter.capabilities()
+        viewModelScope.launch {
+            val currentSettings = settings.value
+            val currentDisplay = displayId
+            val (factsText, caps) = withContext(Dispatchers.IO) {
+                exporter.json(currentSettings, currentDisplay).getJSONObject("confirmedFacts").toString(2) to exporter.capabilities()
+            }
+            facts.value = factsText
+            capabilities.value = caps
+        }
     }
     fun open(uris: List<Uri>) { viewModelScope.launch { player.open(uris) } }
     fun url(value: String) { viewModelScope.launch { player.openUrl(value) } }

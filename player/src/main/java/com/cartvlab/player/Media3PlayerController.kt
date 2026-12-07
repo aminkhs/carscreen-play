@@ -5,6 +5,7 @@ import com.cartvlab.core.common.readUpTo
 
 import android.content.Context
 import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.media3.common.*
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
@@ -30,10 +31,19 @@ class Media3PlayerController(
     override val state = mutable.asStateFlow()
     private var settings = Settings()
     private var opened = false
+    private var lastSavedUri: String? = null
+    private var lastSavedPosition = -1L
+    private var lastSavedIndex = -1
     init {
         player.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
                 mutable.update { it.copy(ready = playbackState == Player.STATE_READY, error = if (playbackState == Player.STATE_READY) null else it.error) }
+            }
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                mutable.update { it.copy(isPlaying = isPlaying) }
+            }
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                mutable.update { it.copy(currentIndex = player.currentMediaItemIndex) }
             }
             override fun onRenderedFirstFrame() {
                 scope.launch { journal.record("VIDEO_FIRST_FRAME", "PASS", "Media3 rendered a frame on the phone player surface.") }
@@ -46,10 +56,15 @@ class Media3PlayerController(
     }
     private fun key(uri: String) = MessageDigest.getInstance("SHA-256").digest(uri.toByteArray()).joinToString("") { "%02x".format(it) }
     override suspend fun save() {
-        player.currentMediaItem?.localConfiguration?.uri?.toString()?.let {
-            store.savePosition(key(it), player.currentPosition)
-            store.write("currentIndex", player.currentMediaItemIndex.toString())
-        }
+        val uri = player.currentMediaItem?.localConfiguration?.uri?.toString() ?: return
+        val pos = player.currentPosition.coerceAtLeast(0L)
+        val idx = player.currentMediaItemIndex
+        if (uri == lastSavedUri && idx == lastSavedIndex && kotlin.math.abs(pos - lastSavedPosition) < 1_000L) return
+        lastSavedUri = uri
+        lastSavedPosition = pos
+        lastSavedIndex = idx
+        store.savePosition(key(uri), pos)
+        store.write("currentIndex", idx.toString())
     }
     private suspend fun install(entries: List<PlaylistEntry>, autoPlay: Boolean, index: Int = 0) {
         save()
@@ -59,7 +74,7 @@ class Media3PlayerController(
         val position = store.position(key(entries[start].uri))
         player.setMediaItems(entries.map { MediaItem.Builder().setUri(it.uri)
             .setMediaMetadata(MediaMetadata.Builder().setTitle(it.title).build()).build() }, start, position)
-        mutable.value = PlaybackState(entries)
+        mutable.value = PlaybackState(entries = entries, currentIndex = start, isPlaying = autoPlay)
         player.prepare()
         player.playWhenReady = autoPlay
         store.write("playlist", JSONArray().apply { entries.forEach { put(JSONObject().put("uri", it.uri).put("title", it.title)) } }.toString())
@@ -80,12 +95,32 @@ class Media3PlayerController(
             else -> "Unable to open the selected source. Check its format and access."
         }) } }
     }
+    private fun resolveTitle(uri: Uri, fallback: String): String {
+        if (uri.scheme == "asset") return uri.lastPathSegment?.substringBeforeLast('.')?.replace('-', ' ')
+            ?.replaceFirstChar { it.uppercase() } ?: fallback
+        val displayName = runCatching {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                if (c.moveToFirst()) c.getString(0) else null
+            }
+        }.getOrNull()
+        return displayName?.takeIf { it.isNotBlank() }?.take(140)
+            ?: uri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() }?.take(140)
+            ?: fallback
+    }
     override suspend fun open(uris: List<Uri>) = guarded {
-        install(uris.mapIndexed { i, uri -> PlaylistEntry(uri.toString(), "Local video ${i + 1}") }, true)
+        val entries = withContext(Dispatchers.IO) {
+            uris.mapIndexed { i, uri -> PlaylistEntry(uri.toString(), resolveTitle(uri, "Local video ${i + 1}")) }
+        }
+        install(entries, true)
     }
     override suspend fun openUrl(url: String) = guarded {
-        require(Uri.parse(url.trim()).scheme?.lowercase() in setOf("https", "http")) { "Enter an HTTP or HTTPS video/HLS URL." }
-        install(listOf(PlaylistEntry(url.trim(), "Network video")), true)
+        val clean = url.trim()
+        val parsed = Uri.parse(clean)
+        require(parsed.scheme?.lowercase() in setOf("https", "http")) { "Enter an HTTP or HTTPS video/HLS URL." }
+        val title = parsed.lastPathSegment?.takeIf { it.isNotBlank() && it != "/" }?.take(120)
+            ?: parsed.host?.takeIf { it.isNotBlank() }
+            ?: "Network video"
+        install(listOf(PlaylistEntry(clean, title)), true)
     }
     override suspend fun importPlaylist(uri: Uri) = guarded {
         val entries = withContext(Dispatchers.IO) {

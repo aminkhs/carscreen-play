@@ -1,10 +1,10 @@
 <resources>
-<style name="Theme.CarTV" parent="android:style/Theme.Material.NoActionBar">
-<item name="android:fontFamily">sans</item>
-<item name="android:windowLightStatusBar">false</item>
-<item name="android:windowLightNavigationBar">false</item>
+<style name="Theme.CarTV" parent="android:style/Theme.Material.Light.NoActionBar">
+<item name="android:fontFamily">sans-serif</item>
+<item name="android:windowLightStatusBar">true</item>
+<item name="android:windowLightNavigationBar">true</item>
 <item name="android:windowActionModeOverlay">true</item>
-<item name="android:colorAccent">#1FD8D9</item>
-<item name="android:windowBackground">#101418</item>
+<item name="android:colorAccent">#D4FA56</item>
+<item name="android:windowBackground">#F5F5F2</item>
 </style>
 </resources>

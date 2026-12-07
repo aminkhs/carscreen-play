@@ -16,8 +16,12 @@ import dagger.hilt.android.AndroidEntryPoint
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        @Suppress("DEPRECATION")
-        val currentDisplayId = windowManager.defaultDisplay.displayId
+        val currentDisplayId = if (android.os.Build.VERSION.SDK_INT >= 30) {
+            display?.displayId ?: Display.DEFAULT_DISPLAY
+        } else {
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay.displayId
+        }
         // Fail closed: this build has no verified vehicle execution or motion-state contract.
         if (currentDisplayId != Display.DEFAULT_DISPLAY) {
             setContent { LabTheme { Text("External-display playback is disabled: no verified parked-only integration.") } }

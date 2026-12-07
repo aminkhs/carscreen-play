@@ -133,6 +133,7 @@ class CarSurfaceRenderer(private val carContext: CarContext) : SurfaceCallback {
         runCatching { old?.dismiss() }
         display?.release()
         display = null
+        viewContext = null
     }
 
     private fun showPresentation() {
@@ -145,12 +146,12 @@ class CarSurfaceRenderer(private val carContext: CarContext) : SurfaceCallback {
             android.R.style.Theme_DeviceDefault_NoActionBar).also { viewContext = it }
         val holder = FrameLayout(ctx)
         val text = TextView(ctx).apply {
-            setBackgroundColor(Color.rgb(10, 12, 16)); setTextColor(Color.WHITE); textSize = 22f
+            setBackgroundColor(Color.rgb(22, 23, 21)); setTextColor(Color.rgb(247, 248, 245)); textSize = 22f
             gravity = Gravity.CENTER; setPadding(48, 48, 48, 48); compoundDrawablePadding = 24
             isClickable = true // blocks touches to the hidden video / page
         }.also { styleOverlay(it) }
         val frame = FrameLayout(ctx).apply {
-            setBackgroundColor(Color.BLACK)
+            setBackgroundColor(Color.rgb(16, 17, 15))
             addView(holder, FrameLayout.LayoutParams(-1, -1))
             addView(text, FrameLayout.LayoutParams(-1, -1))
         }
@@ -183,9 +184,24 @@ class CarSurfaceRenderer(private val carContext: CarContext) : SurfaceCallback {
         holder.addView(view, FrameLayout.LayoutParams(-1, -1))
     }
 
-    private fun homeView(ctx: Context) = TextView(ctx).apply {
-        text = ctx.applicationInfo.loadLabel(ctx.packageManager).toString() + "\n\nMenu → Videos, YouTube or Browser\nTap the screen to press buttons · tap ✥ (pan) to scroll"
-        setTextColor(Color.WHITE); textSize = 20f; gravity = Gravity.CENTER
+    private fun homeView(ctx: Context): View = android.widget.LinearLayout(ctx).apply {
+        orientation = android.widget.LinearLayout.VERTICAL
+        gravity = Gravity.CENTER
+        setBackgroundColor(Color.rgb(16, 17, 15))
+        setPadding(48, 48, 48, 48)
+        addView(TextView(ctx).apply {
+            text = ctx.applicationInfo.loadLabel(ctx.packageManager).toString()
+            setTextColor(Color.rgb(212, 250, 86)) // KHS Lime
+            textSize = 28f
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+        })
+        addView(TextView(ctx).apply {
+            text = "\nMenu → Videos, YouTube or Browser\nTap the screen to press buttons · tap ✥ (pan) to scroll"
+            setTextColor(Color.rgb(247, 248, 245))
+            textSize = 18f
+            gravity = Gravity.CENTER
+        })
     }
 
     private fun applyPadding() {

@@ -66,6 +66,7 @@ class LiveCover(private val context: Context, private val onFrame: (ByteArray) -
     private var display: VirtualDisplay? = null
     private var presentation: Presentation? = null
     private var view: PlayerView? = null
+    private val readerLock = Any()
     @Volatile private var intervalMs = 500L
     @Volatile private var lastFrameAt = 0L
     @Volatile private var running = false
@@ -117,8 +118,10 @@ class LiveCover(private val context: Context, private val onFrame: (ByteArray) -
         presentation = null
         display?.release()
         display = null
-        reader?.close()
-        reader = null
+        synchronized(readerLock) {
+            runCatching { reader?.close() }
+            reader = null
+        }
     }
 
     fun release() {
@@ -127,23 +130,26 @@ class LiveCover(private val context: Context, private val onFrame: (ByteArray) -
     }
 
     private fun onImage(r: ImageReader) {
-        val image = runCatching { r.acquireLatestImage() }.getOrNull() ?: return
-        try {
-            val now = SystemClock.elapsedRealtime()
-            if (!running || now - lastFrameAt < intervalMs) return
-            lastFrameAt = now
-            val plane = image.planes[0]
-            val rowPixels = plane.rowStride / plane.pixelStride
-            val padded = Bitmap.createBitmap(rowPixels, HEIGHT, Bitmap.Config.ARGB_8888)
-            padded.copyPixelsFromBuffer(plane.buffer)
-            val frame = if (rowPixels == WIDTH) padded else Bitmap.createBitmap(padded, 0, 0, WIDTH, HEIGHT).also { padded.recycle() }
-            val jpeg = ByteArrayOutputStream().use { out -> frame.compress(Bitmap.CompressFormat.JPEG, 70, out); out.toByteArray() }
-            frame.recycle()
-            main.post { if (running) onFrame(jpeg) }
-        } catch (e: Exception) {
-            Log.w(TAG, "Frame skipped", e)
-        } finally {
-            image.close()
+        synchronized(readerLock) {
+            if (!running || reader !== r) return
+            val image = runCatching { r.acquireLatestImage() }.getOrNull() ?: return
+            try {
+                val now = SystemClock.elapsedRealtime()
+                if (!running || SharedPlayer.carScreenShowsVideo || now - lastFrameAt < intervalMs) return
+                lastFrameAt = now
+                val plane = image.planes[0]
+                val rowPixels = plane.rowStride / plane.pixelStride
+                val padded = Bitmap.createBitmap(rowPixels, HEIGHT, Bitmap.Config.ARGB_8888)
+                padded.copyPixelsFromBuffer(plane.buffer)
+                val frame = if (rowPixels == WIDTH) padded else Bitmap.createBitmap(padded, 0, 0, WIDTH, HEIGHT).also { padded.recycle() }
+                val jpeg = ByteArrayOutputStream().use { out -> frame.compress(Bitmap.CompressFormat.JPEG, 70, out); out.toByteArray() }
+                frame.recycle()
+                main.post { if (running) onFrame(jpeg) }
+            } catch (e: Exception) {
+                Log.w(TAG, "Frame skipped", e)
+            } finally {
+                image.close()
+            }
         }
     }
 
@@ -156,7 +162,7 @@ class LiveCover(private val context: Context, private val onFrame: (ByteArray) -
         fun audioOnlyCover(context: Context): ByteArray? = runCatching {
             val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bitmap)
-            canvas.drawColor(Color.rgb(10, 12, 16))
+            canvas.drawColor(Color.rgb(22, 23, 21))
             val icon = ContextCompat.getDrawable(context, R.drawable.ic_car_audio_large) ?: return@runCatching null
             val size = HEIGHT / 2
             icon.setBounds((WIDTH - size) / 2, (HEIGHT - size) / 2, (WIDTH + size) / 2, (HEIGHT + size) / 2)

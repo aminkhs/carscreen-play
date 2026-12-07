@@ -19,10 +19,12 @@ import com.cartvlab.android.R
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.SettableFuture
 import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
 // ---- Phone video library (shared by the car screen and the media service) ------------------------
 
@@ -84,7 +86,7 @@ class CarMediaService : MediaLibraryService() {
         val player = SharedPlayer.get(this)
         coverPlayer = LiveCoverPlayer(player)
         player.addListener(itemListener)
-        session = MediaLibrarySession.Builder(this, coverPlayer, LibraryCallback(this)).setId("carscreen-play").build()
+        session = MediaLibrarySession.Builder(this, coverPlayer, LibraryCallback(this, scope)).setId("carscreen-play").build()
         liveCover = LiveCover(this) { jpeg -> if (!locked()) coverPlayer.setCover(jpeg) }
         guard = SpeedGuard(this, null) { refresh() }
         scope.launch {
@@ -130,7 +132,7 @@ class CarMediaService : MediaLibraryService() {
         super.onDestroy()
     }
 
-    private class LibraryCallback(private val context: Context) : MediaLibrarySession.Callback {
+    private class LibraryCallback(private val context: Context, private val scope: CoroutineScope) : MediaLibrarySession.Callback {
         private val icon: Uri = Uri.Builder().scheme(ContentResolver.SCHEME_ANDROID_RESOURCE)
             .authority(context.packageName).appendPath(context.resources.getResourceTypeName(R.drawable.ic_car_folder))
             .appendPath(context.resources.getResourceEntryName(R.drawable.ic_car_folder)).build()
@@ -141,7 +143,7 @@ class CarMediaService : MediaLibraryService() {
 
         private fun root() = folder(ROOT, context.applicationInfo.loadLabel(context.packageManager).toString(), "Videos")
 
-        private fun children(parentId: String): List<MediaItem> = when (parentId) {
+        private suspend fun children(parentId: String): List<MediaItem> = when (parentId) {
             ROOT -> listOf(
                 folder(VIDEOS, "Phone videos", "Gallery, Downloads, camera"),
                 folder(PLAYLIST, "App playlist", "Videos opened in the phone app"),
@@ -155,9 +157,9 @@ class CarMediaService : MediaLibraryService() {
             else -> emptyList()
         }
 
-        private fun playlist(): List<CarVideo> = runCatching {
+        private suspend fun playlist(): List<CarVideo> = runCatching {
             val store = EntryPointAccessors.fromApplication(context.applicationContext, CarEntryPoint::class.java).store()
-            val json = runBlocking { store.read("playlist") } ?: "[]"
+            val json = store.read("playlist") ?: "[]"
             val a = org.json.JSONArray(json)
             (0 until a.length()).map { a.getJSONObject(it).let { o -> CarVideo(o.getString("uri"), o.getString("title")) } }
         }.getOrDefault(emptyList())
@@ -168,25 +170,33 @@ class CarMediaService : MediaLibraryService() {
 
         override fun onGetChildren(session: MediaLibrarySession, browser: MediaSession.ControllerInfo, parentId: String,
             page: Int, pageSize: Int, params: LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
-            val all = children(parentId)
-            if (parentId != ROOT) lastFolder = all.filter { it.mediaMetadata.isPlayable == true }
-            val from = (page * pageSize).coerceAtMost(all.size)
-            val to = (from + pageSize).coerceAtMost(all.size)
-            return Futures.immediateFuture(LibraryResult.ofItemList(ImmutableList.copyOf(all.subList(from, to)), params))
+            val future = SettableFuture.create<LibraryResult<ImmutableList<MediaItem>>>()
+            scope.launch(Dispatchers.IO) {
+                runCatching {
+                    val all = children(parentId)
+                    if (parentId != ROOT) lastFolder = all.filter { it.mediaMetadata.isPlayable == true }
+                    val from = (page * pageSize).coerceAtMost(all.size)
+                    val to = (from + pageSize).coerceAtMost(all.size)
+                    LibraryResult.ofItemList(ImmutableList.copyOf(all.subList(from, to)), params)
+                }.onSuccess { future.set(it) }
+                    .onFailure { future.set(LibraryResult.ofItemList(ImmutableList.of(), params)) }
+            }
+            return future
         }
 
         override fun onGetItem(session: MediaLibrarySession, browser: MediaSession.ControllerInfo,
             mediaId: String): ListenableFuture<LibraryResult<MediaItem>> {
             val item = when (mediaId) {
                 ROOT -> root()
-                VIDEOS, PLAYLIST -> children(ROOT).first { it.mediaId == mediaId }
-                else -> CarVideo(mediaId, "Video").toMediaItem()
+                VIDEOS -> folder(VIDEOS, "Phone videos", "Gallery, Downloads, camera")
+                PLAYLIST -> folder(PLAYLIST, "App playlist", "Videos opened in the phone app")
+                else -> lastFolder.firstOrNull { it.mediaId == mediaId } ?: CarVideo(mediaId, "Video").toMediaItem()
             }
             return Futures.immediateFuture(LibraryResult.ofItem(item, null))
         }
 
         /** Last listed folder, so picking one video queues the rest of that folder after it. */
-        private var lastFolder: List<MediaItem> = emptyList()
+        @Volatile private var lastFolder: List<MediaItem> = emptyList()
 
         private fun resolve(item: MediaItem): MediaItem =
             lastFolder.firstOrNull { it.mediaId == item.mediaId } ?: CarVideo(item.mediaId,
