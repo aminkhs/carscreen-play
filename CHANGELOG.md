@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-10
+
+### Added
+- **+15s quick skip for YouTube & video:**
+  - Dedicated **`+15s`** button in the Android Auto top action strip while in browser/YouTube mode (`CarBrowser.seekMedia(15.0)` works on YouTube mobile/desktop, Shorts, and HTML5 video/audio, including Shadow DOM).
+  - KHS Lime **`+15`** forward button in Android Auto video mode (`+15s`) and inside the in-car Menu.
+  - **`+15s`** pill buttons in the phone browser toolbar, phone browser fullscreen overlay, and phone Media3 video player.
+- **KHS / Binusha in-car Menu & Surface redesign:**
+  - Categorized Android Auto `MenuScreen` (`Watch & YouTube`, `Browser & Controls`, `Car Display & Tools`) and `DisplaySettingsScreen` (`Layout & Side Card`, `Controls & Safety`) with full-color KHS pastel/lime/ink squircle badge icons (`48dp`) and colored `CarColor` status accents.
+  - Redesigned Android Auto home surface with KHS dark canvas, Lime brand pill, and pastel feature badges; updated driving-lock speaker icon to KHS Lime (`#D4FA56`).
+- **KHS Persian Landing Page (`site/`):** standalone RTL landing website modeled on the KHS / Binosha Design System with bundled Estedad font, Light/Dark mode toggle, interactive Android Auto head-unit preview (`+15s` live demo, Side Card next to Maps, KHS car menu, Driving Lock), setup guide, safety section, and FAQ.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added
@@ -56,6 +68,7 @@ First public release.
 ### Earlier development versions (0.1 – 0.5, unreleased)
 - Phone player (Media3, subtitles, playlists), MediaProjection mirroring lab with an experimental LAN receiver, diagnostics export, and an embedded browser.
 
+[1.3.0]: ../../releases/tag/v1.3.0
 [1.2.0]: ../../releases/tag/v1.2.0
 [1.1.0]: ../../releases/tag/v1.1.0
 [1.0.0]: ../../releases/tag/v1.0.0

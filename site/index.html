@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarScreen Play — ویدیو و یوتیوب روی نمایشگر اندروید اتو</title>
+  <meta name="description" content="اپلیکیشن CarScreen Play برای پخش ویدیوهای گوشی، لینک‌های MP4/HLS و یوتیوب روی نمایشگر Android Auto همراه با کارت زنده کنار Waze و Google Maps، دکمه +15s و قفل هوشمند رانندگی.">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="khs-container nav-row">
+      <a href="./" class="brand-lockup">
+        <img src="assets/app-icon.png" alt="CarScreen Play" class="app-icon-sm">
+        <div>
+          <span class="brand-name">CarScreen Play</span>
+          <span class="brand-sub">khs.play • Android Auto</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="ناوبری صفحه">
+        <a href="#features">امکانات</a>
+        <a href="#setup">نحوه نصب</a>
+        <a href="#safety">ایمنی و دانلود</a>
+        <a href="#faq">سوالات متداول</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="khs-btn khs-btn--icon" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">◐</button>
+        <a href="https://github.com/aminkhs/carscreen-play" target="_blank" rel="noopener" class="khs-btn khs-btn--outline">گیت‌هاب</a>
+        <a href="https://github.com/aminkhs/carscreen-play/releases/latest" target="_blank" rel="noopener" class="khs-btn khs-btn--primary">دانلود APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="khs-container">
+    <!-- KHS Oversized Lime Hero Section -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-pills">
+          <span class="pill-ink">KHS × BINOSHA</span>
+          <span class="pill-soft">نسخه <span class="latin-inline">1.3.0</span> • متن‌باز و رایگان</span>
+        </div>
+
+        <h1 class="hero-title">
+          ویدیو و یوتیوب؛<br>
+          روی نمایشگر اندروید اتو.
+        </h1>
+
+        <p class="hero-lead">
+          فیلم‌های گوشی، لینک‌های <strong>MP4 / MKV / HLS</strong> و <strong>یوتیوب</strong> را روی نمایشگر ماشین ببین؛
+          با دکمه سریع <strong class="latin-inline">+15s</strong> برای جلو بردن ویدیو، تصویر زنده در کارت کناری
+          <span class="latin-inline">Waze</span> و <span class="latin-inline">Google Maps</span>
+          و <strong>قفل هوشمند ایمنی</strong> بالای ۳۰ کیلومتر بر ساعت.
+        </p>
+
+        <div class="hero-cta">
+          <a href="https://github.com/aminkhs/carscreen-play/releases/download/v1.3.0/CarScreenPlay-1.3.0.apk" class="khs-btn khs-btn--dark khs-btn--lg">
+            <span>دانلود مستقیم اندروید (<span class="latin-inline">v1.3.0</span>)</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="https://github.com/aminkhs/carscreen-play" target="_blank" rel="noopener" class="khs-btn khs-btn--hero-outline khs-btn--lg">
+            <span>کد منبع در گیت‌هاب</span>
+            <span aria-hidden="true">←</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>اندروید ۱۰ به بالا (<strong class="latin-inline">36 MB</strong>)</span>
+          <span class="dot">•</span>
+          <span>پشتیبانی کامل از فارسی و زیرنویس</span>
+          <span class="dot">•</span>
+          <span>لایسنس متن‌باز <span class="latin-inline">MIT</span></span>
+        </div>
+      </div>
+
+      <!-- Interactive Android Auto Head-Unit Preview -->
+      <div class="hero-visual">
+        <div class="car-bezel" aria-label="پیش‌نمایش تعاملی نمایشگر خودرو">
+          <div class="car-screen">
+            <aside class="car-rail" aria-hidden="true">
+              <span class="car-time">18:45</span>
+              <div class="car-rail-icons">
+                <span class="rail-dot active">▶</span>
+                <span class="rail-dot">🗺</span>
+                <span class="rail-dot">♫</span>
+              </div>
+              <span class="car-home-dots"></span>
+            </aside>
+
+            <div class="car-stage">
+              <div class="car-strip">
+                <div class="car-strip-group">
+                  <button type="button" class="car-chip" data-switch="menu">Menu</button>
+                  <button type="button" class="car-chip" data-switch="youtube">YouTube</button>
+                  <button type="button" id="demo-forward-btn" class="car-chip car-chip--lime">+15s ⏩</button>
+                </div>
+                <span class="car-chip" style="cursor:default">KHS 1.3</span>
+              </div>
+
+              <!-- View 1: YouTube +15s -->
+              <div class="car-view is-active" data-view="youtube">
+                <div class="yt-canvas">
+                  <div class="yt-top">
+                    <span class="yt-tag">YOUTUBE • SIGNED IN</span>
+                    <span id="yt-toast" class="yt-toast">+15s skipped</span>
+                  </div>
+                  <div class="yt-center">
+                    <div class="yt-play-orb">▶</div>
+                    <div class="yt-title">4K Scenic Drive — Relaxing Ambience</div>
+                  </div>
+                  <div class="yt-bar-wrap">
+                    <div class="yt-track"><div id="yt-fill" class="yt-fill"></div></div>
+                    <div class="yt-time-row">
+                      <span id="yt-cur">04:15</span>
+                      <span>12:30</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 2: Side Card next to Waze / Maps -->
+              <div class="car-view" data-view="sidecard">
+                <div class="split-grid">
+                  <div class="map-pane">
+                    <div class="map-road"></div>
+                    <span class="map-badge">WAZE / MAPS</span>
+                    <div class="map-eta">
+                      <span>14 min</span>
+                      <span style="color:#C9EDCF">6.4 km</span>
+                    </div>
+                  </div>
+                  <div class="side-card-pane">
+                    <div class="side-cover">
+                      <span class="live-dot">LIVE · 2 FPS</span>
+                      <div style="font:700 11px var(--khs-latin)">My Road Trip.mp4</div>
+                    </div>
+                    <div class="side-controls">
+                      <span>⏮</span>
+                      <span style="color:#D4FA56">⏸</span>
+                      <span>⏭</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 3: KHS In-Car Menu -->
+              <div class="car-view" data-view="menu">
+                <div class="khs-car-menu">
+                  <div class="car-menu-sec">Watch &amp; YouTube</div>
+                  <div class="car-menu-row">
+                    <span class="car-squircle sq-lime">▶</span>
+                    <div>
+                      <strong>YouTube</strong>
+                      <small class="lime">Signed in · +15s ready</small>
+                    </div>
+                  </div>
+                  <div class="car-menu-row">
+                    <span class="car-squircle sq-mint">🎞</span>
+                    <div>
+                      <strong>Phone videos</strong>
+                      <small>Gallery, Downloads, camera</small>
+                    </div>
+                  </div>
+                  <div class="car-menu-sec">Car Display &amp; Tools</div>
+                  <div class="car-menu-row">
+                    <span class="car-squircle sq-sky">◫</span>
+                    <div>
+                      <strong>Display settings</strong>
+                      <small class="mint">Full screen · Side card 2 fps</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 4: Driving Lock > 30 km/h -->
+              <div class="car-view" data-view="lock">
+                <div class="lock-pane">
+                  <div class="lock-orb">🔊</div>
+                  <strong>Audio only (&gt; 30 km/h)</strong>
+                  <p>Video is hidden while driving. Sound keeps playing and picture returns 10s after slowing down.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-mode-tabs" role="tablist" aria-label="حالت‌های نمایش در ماشین">
+          <button type="button" class="mode-tab is-active" data-mode="youtube">یوتیوب <span class="latin-inline">+15s</span></button>
+          <button type="button" class="mode-tab" data-mode="sidecard">کنار Waze و Maps</button>
+          <button type="button" class="mode-tab" data-mode="menu">منوی KHS خودرو</button>
+          <button type="button" class="mode-tab" data-mode="lock">قفل رانندگی</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pastel Category Feature Cards (KHS Signature Recipe) -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <span class="khs-badge">FEATURES</span>
+        <h2>همه‌چیز برای تماشای هوشمند در خودرو</h2>
+        <p>تجربه‌ای روان روی نمایشگر ماشین و گوشی؛ از پخش فایل‌های محلی تا یوتیوب، تقسیم صفحه و کارت زنده کنار مسیریاب.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="khs-card card-mint">
+          <div class="card-icon">▶</div>
+          <h3>پخش ویدیوهای گوشی و استریم</h3>
+          <p>دسترسی مستقیم به گالری، دانلودها، پلی‌لیست <strong>M3U</strong> و لینک‌های <strong>MP4 / MKV / HLS</strong> با سه حالت نمایش تمام‌اندازه، کراپ و کشیده.</p>
+        </article>
+
+        <article class="khs-card card-butter">
+          <div class="card-icon latin-inline">+15</div>
+          <h3>یوتیوب و مرورگر با دکمه <span class="latin-inline">+15s</span></h3>
+          <p>یک‌بار در گوشی وارد حساب گوگل شو تا روی نمایشگر ماشین هم لاگین باشی. با یک لمس روی <strong class="latin-inline">+15s</strong> ویدیوی یوتیوب را ۱۵ ثانیه جلو ببر.</p>
+        </article>
+
+        <article class="khs-card card-sky">
+          <div class="card-icon">◫</div>
+          <h3>تصویر زنده کنار Waze و Maps</h3>
+          <p>وقتی به مسیریاب می‌روی پخش قطع نمی‌شود؛ کارت کناری مثل Spotify صدا و تصویر زنده ویدیو را با نرخ <strong>۱، ۲ یا ۴ فریم بر ثانیه</strong> نشان می‌دهد.</p>
+        </article>
+
+        <article class="khs-card card-lilac">
+          <div class="card-icon">✦</div>
+          <h3>منوی KHS و چیدمان دلخواه</h3>
+          <p>منوی دسته‌بندی‌شده با آیکون‌های رنگی KHS در خودرو، چیدمان تمام‌صفحه یا چپ/راست (۴۰ تا ۷۰٪)، مرورگر کنار ویدیو و دکمه‌های جمع‌شونده.</p>
+        </article>
+      </div>
+
+      <!-- Secondary Utility Proof Row -->
+      <div class="utility-strip">
+        <div class="utility-item">
+          <strong>لمس، اسکرول و کیبورد فارسی</strong>
+          <span>کلیک مستقیم روی صفحه ماشین، اسکرول با دکمه Pan و تایپ فارسی در جستجوی یوتیوب</span>
+        </div>
+        <div class="utility-item">
+          <strong>زیرنویس فارسی کامل</strong>
+          <span>پشتیبانی از SRT و WebVTT با انکودینگ UTF-8 و Windows-1256 و تنظیم اندازه فونت</span>
+        </div>
+        <div class="utility-item">
+          <strong>اسکرین‌شات از نمایشگر ماشین</strong>
+          <span>ثبت تصویر دقیق نمایشگر خودرو (حتی حین پخش ویدیو) و ذخیره مستقیم در گالری گوشی</span>
+        </div>
+        <div class="utility-item">
+          <strong>تنظیم زنده از روی گوشی</strong>
+          <span>پیش‌نمایش گرافیکی چیدمان خودرو در صفحه تنظیمات با اعمال آنی روی Android Auto</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Setup Guide -->
+    <section id="setup" class="section">
+      <div class="section-head">
+        <span class="khs-badge">SETUP GUIDE</span>
+        <h2>راه‌اندازی روی Android Auto در ۴ قدم</h2>
+        <p>از اندروید اتو ۱۷ به بعد، نمایش صفحه کامل ویدیو نیاز به تایید منبع نصب دارد؛ کارت صوتی/زنده کنار نقشه فقط با Unknown Sources کار می‌کند.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="khs-card step-card">
+          <span class="step-num">01</span>
+          <h3>نصب و فعال‌سازی Shizuku</h3>
+          <p>اپلیکیشن <strong>Shizuku</strong> را از گوگل‌پلی نصب کن و از طریق Wireless Debugging بدون نیاز به روت فعالش کن.</p>
+        </article>
+
+        <article class="khs-card step-card">
+          <span class="step-num">02</span>
+          <h3>نصب APK با KingInstaller</h3>
+          <p>فایل APK این صفحه را با <strong>KingInstaller</strong> (به روش Shizuku) نصب کن تا کارت وضعیت داخل اپ سبز شود.</p>
+        </article>
+
+        <article class="khs-card step-card">
+          <span class="step-num">03</span>
+          <h3>تنظیمات Android Auto</h3>
+          <p>در تنظیمات Android Auto حالت Developer را باز کن، گزینه <strong>Unknown sources</strong> را روشن کن و یک‌بار کش Android Auto را پاک کن.</p>
+        </article>
+
+        <article class="khs-card step-card">
+          <span class="step-num">04</span>
+          <h3>ورود به یوتیوب و اتصال</h3>
+          <p>یک‌بار داخل مرورگر اپ به یوتیوب لاگین کن، مجوز ویدیو و GPS را بده و به خودرو وصل شو. همه‌چیز آماده است!</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dark Feature Section: Safety & Editions -->
+    <section id="safety" class="dark-feature">
+      <div class="dark-head">
+        <div>
+          <span class="pill-lime">SAFETY FIRST &amp; RELEASES</span>
+          <h2>ایمنی واقعی؛ با قفل هوشمند رانندگی</h2>
+          <p>نسخه عمومی گیت‌هاب همیشه مجهز به قفل سرعت است: بالای ۳۰ کیلومتر بر ساعت تصویر نمایشگر ماشین و کارت کناری به حالت صوتی می‌رود و صدا بدون وقفه ادامه دارد.</p>
+        </div>
+        <div class="hero-cta">
+          <a href="https://github.com/aminkhs/carscreen-play/releases/download/v1.3.0/CarScreenPlay-1.3.0.apk" class="khs-btn khs-btn--primary khs-btn--lg">
+            <span>دانلود نسخه <span class="latin-inline">1.3.0</span></span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="https://github.com/aminkhs/carscreen-play/releases" target="_blank" rel="noopener" class="khs-btn khs-btn--dark-outline khs-btn--lg">
+            <span>همه نسخه‌ها و SHA-256</span>
+            <span aria-hidden="true">←</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="platforms-grid">
+        <div class="platform-card platform-live">
+          <div>
+            <div class="platform-top">
+              <span class="platform-name">نسخه عمومی (GitHub)</span>
+              <span class="status-pill status-live">آماده دانلود • v1.3.0</span>
+            </div>
+            <p style="margin-top:12px">قفل رانندگی همیشه فعال بالای ۳۰ km/h با GPS گوشی و سنسور سرعت خودرو. پس از ۱۰ ثانیه توقف یا کاهش سرعت تصویر برمی‌گردد.</p>
+          </div>
+          <a href="https://github.com/aminkhs/carscreen-play/releases/download/v1.3.0/CarScreenPlay-1.3.0.apk" class="khs-btn khs-btn--primary full-w">دانلود CarScreenPlay-1.3.0.apk ↓</a>
+        </div>
+
+        <div class="platform-card">
+          <div>
+            <div class="platform-top">
+              <span class="platform-name">کارت زنده کنار نقشه</span>
+              <span class="status-pill status-mint">Fail-Closed</span>
+            </div>
+            <p style="margin-top:12px">در حالت اسپلیت‌اسکرین کنار Waze و Maps، تنها زمانی فریم زنده نمایش داده می‌شود که خوانش تازه GPS (۱۵ ثانیه اخیر) زیر ۳۰ کیلومتر باشد.</p>
+          </div>
+          <a href="#setup" class="khs-btn khs-btn--dark-outline full-w">مشاهده مراحل راه‌اندازی ↑</a>
+        </div>
+
+        <div class="platform-card">
+          <div>
+            <div class="platform-top">
+              <span class="platform-name">متن‌باز و قابل بیلد</span>
+              <span class="status-pill status-sky">MIT License</span>
+            </div>
+            <p style="margin-top:12px">کد منبع کامل به زبان Kotlin و Jetpack Compose (معماری چندماژوله با Media3 و Car App Library) با امکان بیلد نسخه شخصی از سورس.</p>
+          </div>
+          <a href="https://github.com/aminkhs/carscreen-play" target="_blank" rel="noopener" class="khs-btn khs-btn--dark-outline full-w">مشاهده مخزن گیت‌هاب ←</a>
+        </div>
+      </div>
+
+      <div class="safety-note">
+        <strong>تذکر ایمنی:</strong> هرگز هنگام رانندگی ویدیو تماشا نکنید. قفل سرعت یک لایه محافظتی کمکی است و مسئولیت رعایت قوانین راهنمایی و رانندگی بر عهده راننده است. این پروژه متن‌باز و مستقل است و وابستگی به Google LLC ندارد.
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="section-head">
+        <span class="khs-badge">FAQ</span>
+        <h2>سوالات متداول</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="khs-card faq-item" open>
+          <summary>چطور در یوتیوب روی نمایشگر ماشین ویدیو را ۱۵ ثانیه جلو ببرم؟</summary>
+          <p>هنگام باز بودن یوتیوب یا هر صفحه ویدیویی، دکمه <strong class="latin-inline">+15s</strong> مستقیماً در نوار بالای نمایشگر ماشین (و همچنین در نوار مرورگر و حالت فول‌اسکرین گوشی) قرار دارد. با هر بار لمس، ویدیوی در حال پخش ۱۵ ثانیه جلو می‌رود.</p>
+        </details>
+
+        <details class="khs-card faq-item">
+          <summary>آیا کارت کناری Waze و Google Maps ویدیوی روان ۶۰ فریم نشان می‌دهد؟</summary>
+          <p>در Android Auto کارت کوچک کنار نقشه توسط خود سیستم و فقط از طریق تصویر کاور رندر می‌شود. این اپلیکیشن با جایگزین کردن فریم‌های ویدیو (با نرخ انتخابی ۱، ۲ یا ۴ فریم بر ثانیه یا تصویر ثابت) تصویر زنده را در کنار صدای کاملاً روان نمایش می‌دهد.</p>
+        </details>
+
+        <details class="khs-card faq-item">
+          <summary>چرا برای نمایش صفحه کامل ویدیو نیاز به KingInstaller و Shizuku است؟</summary>
+          <p>از نسخه ۱۷ اندروید اتو، اپلیکیشن‌های Car App Library که به‌صورت عادی (Sideload) نصب شده‌اند در لانچر ماشین مخفی می‌شوند. نصب از طریق KingInstaller + Shizuku منبع نصب را اصلاح می‌کند تا صفحه کامل ویدیو در Android Auto نمایش داده شود.</p>
+        </details>
+
+        <details class="khs-card faq-item">
+          <summary>آیا ورود به حساب گوگل و یوتیوب امن است و اطلاعات جایی ارسال می‌شود؟</summary>
+          <p>خیر، هیچ داده‌ای به سرور خارجی ارسال نمی‌شود. کوکی‌های مرورگر داخل گوشی و مرورگر نمایشگر ماشین صرفاً به‌صورت محلی روی خود دستگاه بین دو بخش به اشتراک گذاشته می‌شوند و هر زمان بخواهید می‌توانید از منوی مرورگر آن‌ها را پاک کنید.</p>
+        </details>
+
+        <details class="khs-card faq-item">
+          <summary>آیا نسخه جدید مستقیم روی نسخه‌های قبلی نصب می‌شود؟</summary>
+          <p>بله! تمامی نسخه‌های رسمی با یک گواهی امضای ثابت امضا شده‌اند و می‌توانید نسخه جدید را مستقیم روی نسخه قبلی نصب کنید تا تنظیمات، پلی‌لیست و لاگین شما حفظ شود.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="final-cta">
+      <div class="final-cta-inner">
+        <img src="assets/app-icon.png" alt="CarScreen Play" class="app-icon-lg">
+        <h2>آماده‌ای نمایشگر خودروت را هوشمندتر کنی؟</h2>
+        <p>نسخه جدید CarScreen Play با طراحی KHS / بینوشا، دکمه <span class="latin-inline">+15s</span> یوتیوب و منوی جدید خودرو را همین حالا دانلود کن.</p>
+        <div class="hero-cta" style="justify-content:center">
+          <a href="https://github.com/aminkhs/carscreen-play/releases/download/v1.3.0/CarScreenPlay-1.3.0.apk" class="khs-btn khs-btn--primary khs-btn--lg">دانلود CarScreen Play v1.3.0 ↓</a>
+          <a href="https://github.com/aminkhs/carscreen-play" target="_blank" rel="noopener" class="khs-btn khs-btn--dark-outline khs-btn--lg">مشاهده در گیت‌هاب ←</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="khs-container footer-row">
+      <div class="footer-brand">
+        <span class="brand-name-sm">khs.play</span>
+        <span>CarScreen Play • بخشی از مجموعه پروژه‌های <a href="https://aminkhs.com" target="_blank" rel="noopener">aminkhs.com</a></span>
+      </div>
+      <div class="footer-meta">
+        <span>طراحی‌شده با KHS Design System (فونت استعداد)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Theme toggle (persisted)
+      const THEME_KEY = 'khs_carscreen_theme';
+      const applyTheme = (t) => {
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem(THEME_KEY, t);
+      };
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved) applyTheme(saved);
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+
+      // Interactive Car Head-Unit Mode Switcher
+      const tabs = document.querySelectorAll('.mode-tab');
+      const views = document.querySelectorAll('.car-view');
+      const setMode = (mode) => {
+        tabs.forEach((b) => b.classList.toggle('is-active', b.dataset.mode === mode));
+        views.forEach((v) => v.classList.toggle('is-active', v.dataset.view === mode));
+      };
+      tabs.forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+      document.querySelectorAll('[data-switch]').forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.switch));
+      });
+
+      // Live +15s demo button in the Car Head-Unit Mockup
+      let curSec = 255; // 04:15
+      const totalSec = 750; // 12:30
+      const fill = document.getElementById('yt-fill');
+      const curLabel = document.getElementById('yt-cur');
+      const toast = document.getElementById('yt-toast');
+      let toastTimer = null;
+      const fmt = (s) => {
+        const m = String(Math.floor(s / 60)).padStart(2, '0');
+        const r = String(s % 60).padStart(2, '0');
+        return m + ':' + r;
+      };
+      document.getElementById('demo-forward-btn').addEventListener('click', () => {
+        setMode('youtube');
+        curSec = curSec + 15 >= totalSec ? 45 : curSec + 15;
+        fill.style.width = Math.round((curSec / totalSec) * 100) + '%';
+        curLabel.textContent = fmt(curSec);
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
+      });
+    })();
+  </script>
+</body>
+</html>

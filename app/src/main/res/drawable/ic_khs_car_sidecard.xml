@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- KHS Lilac squircle -->
+    <path android:fillColor="#FFDED3F7" android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z"/>
+    <!-- Split side-card glyph in KHS Lilac Ink -->
+    <path android:fillColor="#FF443567" android:pathData="M14,16c0,-1.1 0.9,-2 2,-2h16c1.1,0 2,0.9 2,2v16c0,1.1 -0.9,2 -2,2H16c-1.1,0 -2,-0.9 -2,-2V16zM16,16v16h9V16H16zM27,16v7h5v-7H27zM27,25v7h5v-7H27z"/>
+</vector>

@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- KHS Butter squircle -->
+    <path android:fillColor="#FFF8E58D" android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z"/>
+    <!-- Desktop monitor glyph in KHS Butter Ink -->
+    <path android:fillColor="#FF514116" android:pathData="M33,15H15c-1.1,0 -2,0.9 -2,2v11c0,1.1 0.9,2 2,2h7v2h-3v2h10v-2h-3v-2h7c1.1,0 2,-0.9 2,-2V17C35,15.9 34.1,15 33,15zM33,28H15V17h18V28z"/>
+</vector>

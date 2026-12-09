@@ -92,14 +92,26 @@ fun BrowserScreen(
                 onRelease = { it.removeAllViews() },
                 modifier = Modifier.fillMaxSize()
             )
-            Surface(
-                onClick = engine::exitFullscreen,
-                shape = CircleShape,
-                color = Color(0xCC161715),
-                contentColor = Color.White,
-                modifier = Modifier.statusBarsPadding().padding(16.dp)
+            Row(
+                Modifier.statusBarsPadding().padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text("Exit fullscreen", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
+                Surface(
+                    onClick = engine::exitFullscreen,
+                    shape = CircleShape,
+                    color = Color(0xCC161715),
+                    contentColor = Color.White
+                ) {
+                    Text("Exit fullscreen", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
+                }
+                Surface(
+                    onClick = { engine.seekMedia(15.0) },
+                    shape = CircleShape,
+                    color = c.lime,
+                    contentColor = c.limeInk
+                ) {
+                    Text("+15s ⏩", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
+                }
             }
         }
     } else {
@@ -191,6 +203,9 @@ fun BrowserScreen(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    if (state.hasPage) {
+                        KhsChoiceChip(label = "+15s", selected = true, onClick = { engine.seekMedia(15.0) })
+                    }
                     KhsChoiceChip(label = "Back", selected = false, onClick = { if (state.canBack) engine.back() })
                     KhsChoiceChip(label = "Next", selected = false, onClick = { if (state.canForward) engine.forward() })
                     KhsChoiceChip(label = "Reload", selected = false, onClick = { if (state.hasPage) engine.reload() })

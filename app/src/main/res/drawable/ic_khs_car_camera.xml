@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- KHS Sky squircle -->
+    <path android:fillColor="#FFB9DDF5" android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z"/>
+    <!-- Camera glyph in KHS Sky Ink -->
+    <path android:fillColor="#FF173C57" android:pathData="M21,15l-1.8,2H16c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V19c0,-1.1 -0.9,-2 -2,-2h-3.2L27,15H21zM24,29c-2.21,0 -4,-1.79 -4,-4s1.79,-4 4,-4s4,1.79 4,4S26.21,29 24,29z"/>
+</vector>

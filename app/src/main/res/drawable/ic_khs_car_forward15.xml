@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- KHS Lime squircle -->
+    <path android:fillColor="#FFD4FA56" android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z"/>
+    <!-- Forward 15 circular arrow in KHS Ink -->
+    <path android:fillColor="#FF161715" android:pathData="M31,25c0,3.87 -3.13,7 -7,7s-7,-3.13 -7,-7s3.13,-7 7,-7v3.5l5.5,-4.5L24,12.5V16c-4.97,0 -9,4.03 -9,9s4.03,9 9,9s9,-4.03 9,-9H31z"/>
+    <path android:fillColor="#FF161715" android:pathData="M21.2,22v6h-1.6v-4.4l-1.2,0.6v-1.4l1.7,-0.8H21.2z"/>
+    <path android:fillColor="#FF161715" android:pathData="M23.3,22h4v1.3h-2.6v1.2h1.3c1.1,0 1.9,0.7 1.9,1.8s-0.8,2 -2.2,2c-1.4,0 -2.2,-0.7 -2.4,-1.8h1.5c0.1,0.4 0.4,0.6 0.9,0.6c0.6,0 0.9,-0.3 0.9,-0.8s-0.3,-0.8 -1,-0.8h-2.3V22z"/>
+</vector>

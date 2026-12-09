@@ -26,6 +26,7 @@ interface BrowserEngine {
     fun back()
     fun forward()
     fun reload()
+    fun seekMedia(seconds: Double)
     fun exitFullscreen()
     fun pause()
     fun resume()
@@ -128,6 +129,23 @@ class BrowserController(context: Context, saved: Bundle? = null) : BrowserEngine
     override fun back() { if (!destroyed && view.canGoBack()) view.goBack() }
     override fun forward() { if (!destroyed && view.canGoForward()) view.goForward() }
     override fun reload() { if (!destroyed) { mutable.update { it.copy(error = null) }; view.reload() } }
+    override fun seekMedia(seconds: Double) {
+        if (destroyed) return
+        val js = """
+            (function(delta){
+              var vids=Array.from(document.querySelectorAll('video,audio'));
+              var v=vids.find(function(x){return !x.paused&&x.readyState>0;})
+                ||vids.find(function(x){return x.readyState>0&&x.duration>0;})
+                ||vids[0];
+              if(!v)return false;
+              var cur=Number(v.currentTime)||0;
+              var dur=isFinite(v.duration)&&v.duration>0?v.duration:(cur+Math.max(delta,0));
+              v.currentTime=Math.max(0,Math.min(dur,cur+delta));
+              return true;
+            })($seconds)
+        """.trimIndent()
+        view.evaluateJavascript(js, null)
+    }
     override fun exitFullscreen() {
         custom.value?.let { (it.parent as? ViewGroup)?.removeView(it) }
         custom.value = null

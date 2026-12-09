@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- KHS Lime squircle -->
+    <path android:fillColor="#FFD4FA56" android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z"/>
+    <!-- Spark / test pattern bars in KHS Ink -->
+    <path android:fillColor="#FF161715" android:pathData="M15,17h4v14h-4zM22,14h4v20h-4zM29,19h4v10h-4z"/>
+</vector>

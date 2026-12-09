@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- KHS Butter squircle -->
+    <path android:fillColor="#FFF8E58D" android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z"/>
+    <!-- Shield/lock glyph in KHS Butter Ink -->
+    <path android:fillColor="#FF514116" android:pathData="M24,13l-9,4v6c0,5.55 3.84,10.74 9,12c5.16,-1.26 9,-6.45 9,-12v-6L24,13zM24,23.99h7c-0.53,4.12 -3.28,7.79 -7,8.94V24H17v-5.7l7,-3.11V23.99z"/>
+</vector>

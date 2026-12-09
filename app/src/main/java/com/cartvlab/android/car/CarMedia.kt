@@ -159,6 +159,33 @@ class CarBrowser(context: Context, private val fullscreen: (View?) -> Unit, priv
     fun back() { if (customCallback != null) exitFullscreen() else if (web.canGoBack()) web.goBack() }
     fun reload() = web.reload()
     fun zoom(factor: Float) { web.zoomBy(factor.coerceIn(0.5f, 2f)) }
+    /** Seeks the active HTML5 video/audio element (e.g. YouTube) forward or backward by [seconds]. */
+    fun seekMedia(seconds: Double, onResult: ((Boolean) -> Unit)? = null) {
+        val js = """
+            (function(delta){
+              function findVideos(root){
+                var list=[];
+                try{
+                  root.querySelectorAll('video,audio').forEach(function(el){list.push(el);});
+                  root.querySelectorAll('*').forEach(function(el){
+                    if(el.shadowRoot){list=list.concat(findVideos(el.shadowRoot));}
+                  });
+                }catch(e){}
+                return list;
+              }
+              var vids=findVideos(document);
+              var v=vids.find(function(x){return !x.paused&&x.readyState>0;})
+                ||vids.find(function(x){return x.readyState>0&&x.duration>0;})
+                ||vids[0];
+              if(!v)return false;
+              var cur=Number(v.currentTime)||0;
+              var dur=isFinite(v.duration)&&v.duration>0?v.duration:(cur+Math.max(delta,0));
+              v.currentTime=Math.max(0,Math.min(dur,cur+delta));
+              return true;
+            })($seconds)
+        """.trimIndent()
+        web.evaluateJavascript(js) { res -> onResult?.invoke(res == "true") }
+    }
     fun exitFullscreen() {
         val cb = customCallback ?: return
         customCallback = null

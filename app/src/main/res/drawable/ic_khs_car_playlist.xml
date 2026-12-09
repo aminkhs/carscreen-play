@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- KHS Ink dark squircle -->
+    <path android:fillColor="#FF161715" android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z"/>
+    <!-- Playlist play glyph in KHS Lime -->
+    <path android:fillColor="#FFD4FA56" android:pathData="M15,18h14v2H15V18zM15,22h14v2H15V22zM15,26h9v2H15V26zM27,26v7l6,-3.5L27,26z"/>
+</vector>

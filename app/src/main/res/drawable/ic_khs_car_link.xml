@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- KHS Lilac squircle -->
+    <path android:fillColor="#FFDED3F7" android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z"/>
+    <!-- Link glyph in KHS Lilac Ink -->
+    <path android:fillColor="#FF443567" android:pathData="M15.9,24c0,-1.71 1.39,-3.1 3.1,-3.1h4V19h-4c-2.76,0 -5,2.24 -5,5s2.24,5 5,5h4v-1.9h-4C17.29,27.1 15.9,25.71 15.9,24zM20,25h8v-2h-8V25zM29,19h-4v1.9h4c1.71,0 3.1,1.39 3.1,3.1s-1.39,3.1 -3.1,3.1h-4V29h4c2.76,0 5,-2.24 5,-5S31.76,19 29,19z"/>
+</vector>

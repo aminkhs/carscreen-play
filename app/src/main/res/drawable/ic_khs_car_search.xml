@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- KHS Butter squircle -->
+    <path android:fillColor="#FFF8E58D" android:pathData="M14,2h20c6.63,0 12,5.37 12,12v20c0,6.63 -5.37,12 -12,12H14C7.37,46 2,40.63 2,34V14C2,7.37 7.37,2 14,2z"/>
+    <!-- Search glyph in KHS Butter Ink -->
+    <path android:fillColor="#FF514116" android:pathData="M29.5,27h-0.8l-0.3,-0.3c1,-1.1 1.6,-2.6 1.6,-4.2c0,-3.6 -2.9,-6.5 -6.5,-6.5S17,18.9 17,22.5S19.9,29 23.5,29c1.6,0 3.1,-0.6 4.2,-1.6l0.3,0.3v0.8l5,5l1.5,-1.5L29.5,27zM23.5,27C21,27 19,25 19,22.5S21,18 23.5,18S28,20 28,22.5S26,27 23.5,27z"/>
+</vector>

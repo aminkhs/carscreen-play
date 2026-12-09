@@ -112,6 +112,17 @@ fun PlaybackScreen(
                 onClick = { onFullscreen(!fullscreen) }
             )
             KhsChoiceChip(
+                label = "+15s",
+                selected = true,
+                onClick = {
+                    val p = repository.player
+                    val next = (p.currentPosition + 15_000L).let { target ->
+                        if (p.duration > 0) target.coerceAtMost(p.duration) else target
+                    }
+                    p.seekTo(next)
+                }
+            )
+            KhsChoiceChip(
                 label = "Mode: $aspectLabel",
                 selected = aspect != AspectRatioFrameLayout.RESIZE_MODE_FIT,
                 onClick = {

@@ -184,24 +184,54 @@ class CarSurfaceRenderer(private val carContext: CarContext) : SurfaceCallback {
         holder.addView(view, FrameLayout.LayoutParams(-1, -1))
     }
 
+    private fun pillView(ctx: Context, label: String, bgColor: Int, fgColor: Int): TextView = TextView(ctx).apply {
+        text = label
+        setTextColor(fgColor)
+        textSize = 14f
+        typeface = android.graphics.Typeface.DEFAULT_BOLD
+        setPadding(28, 12, 28, 12)
+        background = android.graphics.drawable.GradientDrawable().apply {
+            setColor(bgColor)
+            cornerRadius = 999f
+        }
+    }
+
     private fun homeView(ctx: Context): View = android.widget.LinearLayout(ctx).apply {
         orientation = android.widget.LinearLayout.VERTICAL
         gravity = Gravity.CENTER
         setBackgroundColor(Color.rgb(16, 17, 15))
-        setPadding(48, 48, 48, 48)
+        setPadding(48, 36, 48, 36)
+        val badge = pillView(ctx, "KHS × ANDROID AUTO", Color.rgb(212, 250, 86), Color.rgb(22, 23, 21))
+        addView(badge, android.widget.LinearLayout.LayoutParams(
+            android.widget.LinearLayout.LayoutParams.WRAP_CONTENT,
+            android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { bottomMargin = 20 })
         addView(TextView(ctx).apply {
             text = ctx.applicationInfo.loadLabel(ctx.packageManager).toString()
-            setTextColor(Color.rgb(212, 250, 86)) // KHS Lime
-            textSize = 28f
+            setTextColor(Color.rgb(247, 248, 245))
+            textSize = 30f
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
         })
         addView(TextView(ctx).apply {
-            text = "\nMenu → Videos, YouTube or Browser\nTap the screen to press buttons · tap ✥ (pan) to scroll"
-            setTextColor(Color.rgb(247, 248, 245))
-            textSize = 18f
+            text = "Open Menu for Phone videos, YouTube (+15s) or Web browser\nTap screen to interact · tap ✥ (pan) to scroll"
+            setTextColor(Color.rgb(186, 192, 181))
+            textSize = 16f
             gravity = Gravity.CENTER
+            setPadding(0, 14, 0, 26)
         })
+        val pills = android.widget.LinearLayout(ctx).apply {
+            orientation = android.widget.LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            val gap = 14
+            addView(pillView(ctx, "Videos", Color.rgb(201, 237, 207), Color.rgb(22, 60, 38)),
+                android.widget.LinearLayout.LayoutParams(-2, -2).apply { rightMargin = gap })
+            addView(pillView(ctx, "YouTube · +15s", Color.rgb(212, 250, 86), Color.rgb(22, 23, 21)),
+                android.widget.LinearLayout.LayoutParams(-2, -2).apply { rightMargin = gap })
+            addView(pillView(ctx, "Split & Side Card", Color.rgb(185, 221, 245), Color.rgb(23, 60, 87)),
+                android.widget.LinearLayout.LayoutParams(-2, -2))
+        }
+        addView(pills)
     }
 
     private fun applyPadding() {
