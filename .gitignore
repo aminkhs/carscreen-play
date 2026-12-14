@@ -23,3 +23,9 @@ keystore.properties
 dist/
 release/
 *.log
+
+# iOS / Xcode
+xcuserdata/
+*.ipa
+DerivedData/
+.DS_Store

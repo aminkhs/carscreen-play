@@ -1,0 +1,974 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02BE16173A58359A6821AEC6 /* BrowserUrlPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 726F44AC0C9452B53F88C345 /* BrowserUrlPolicyTests.swift */; };
+		0A9F6742E77B431D3DCD57B9 /* PlaybackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E281E514C95E60DC0C9762 /* PlaybackView.swift */; };
+		0B0C238F95AD0E51F74E643A /* CarVideoSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61E0728EF1288CEB8FF9680C /* CarVideoSurfaceView.swift */; };
+		12B9660D5DA2DE96C0114CC3 /* CarSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632D59B32EA8BBCF58222252 /* CarSetupView.swift */; };
+		133108A1CA6FEA75A8BB78AF /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 60142EB6AEF19561A470DD14 /* WebKit.framework */; };
+		191CCCD7DB0E979708A2B8D7 /* SubtitleParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19373A06C916A36AA9FA9AE3 /* SubtitleParserTests.swift */; };
+		196DCF2765E6A2A225F124E5 /* TestDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C316A9C08AA79DB9AA97F9AF /* TestDisplayView.swift */; };
+		1A7045EDA8953CD173F10DC5 /* KhsTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = D352B8215C0165FA1296420A /* KhsTokens.swift */; };
+		1B177D937262FBB71A921D01 /* DiagnosticsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97DAE3B6F6C7B6DF2358BE84 /* DiagnosticsModel.swift */; };
+		1F36DEC3F7579BD16263C130 /* PlaybackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E281E514C95E60DC0C9762 /* PlaybackView.swift */; };
+		20B56E3C4564CBFBB6C718AF /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1AAD3873CB34445DB2792BA2 /* UniformTypeIdentifiers.framework */; };
+		231D9F24616D8037FC52CE07 /* browser-help.html in Resources */ = {isa = PBXBuildFile; fileRef = 40F6FE4841A5CE9A51E63A9F /* browser-help.html */; };
+		23F8D31CA09FEF4BBA59AEDA /* AirPlayScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87B46AB1F65104C493D18EAE /* AirPlayScreenView.swift */; };
+		272688D8E51187FD8231281B /* browser-about.html in Resources */ = {isa = PBXBuildFile; fileRef = A41F50129E4A2C4300EC7534 /* browser-about.html */; };
+		28635CD50A7F357AFE5E8EDD /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53DC577EE50F6BD6556FA99D /* AppDelegate.swift */; };
+		2C902889B4C5ADE8B970FAF2 /* AirPlayScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87B46AB1F65104C493D18EAE /* AirPlayScreenView.swift */; };
+		2CF7C608E24F1791E1D67D0F /* test-subtitles-fa.srt in Resources */ = {isa = PBXBuildFile; fileRef = 934E6AC92A83EC2CE2AA8556 /* test-subtitles-fa.srt */; };
+		307DE62DB3382FE5219A3271 /* Estedad-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF6C42CA9AAD869524A89773 /* Estedad-Medium.ttf */; };
+		32F237FEC8D1F896DB14B592 /* test-subtitles-fa.srt in Resources */ = {isa = PBXBuildFile; fileRef = 934E6AC92A83EC2CE2AA8556 /* test-subtitles-fa.srt */; };
+		338357B6FBD158C9DA44590B /* CarPlay.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0FCEC76C041E0DB4CB7DA82D /* CarPlay.framework */; };
+		3427CF2CB5FD571DCE5917D1 /* DiagnosticsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97DAE3B6F6C7B6DF2358BE84 /* DiagnosticsModel.swift */; };
+		356C0F1D01641A560F95E9A1 /* ScreenshotService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7D7D666C96C45C779492E3 /* ScreenshotService.swift */; };
+		38ADCFAADF81DFE54EADF3DB /* KhsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C56406F036B26734533E8FA7 /* KhsComponents.swift */; };
+		399095FBEC7BE1CFD524F04E /* Estedad-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 01BE22B5689965F1E758CA41 /* Estedad-Bold.ttf */; };
+		3DD19EC5A40516D4A13253F2 /* CarPlay.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0FCEC76C041E0DB4CB7DA82D /* CarPlay.framework */; };
+		46154DDE22561ED6721A6920 /* PhoneSceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F03E79F2744DB3E2B7FDB8 /* PhoneSceneDelegate.swift */; };
+		4756CE9E7F4844E3A20145B1 /* Photos.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 115BEE9BDCD610896486E9DB /* Photos.framework */; };
+		47EEFAAA60F6C9C04E291008 /* BrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BBFAB6EFE99D58D5DC2AEB /* BrowserView.swift */; };
+		49A6E78D8353F42FF1B50A88 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8744BCF87BAFA3A5059FFD44 /* MediaPlayer.framework */; };
+		49D9F6D8855986FA2CFFEF96 /* RootAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2176B32892465D9CD2CCA76C /* RootAppView.swift */; };
+		50E6B64088B66ABD24A7FC15 /* PhotosUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D3DAB38E949829CA9F8C0E4 /* PhotosUI.framework */; };
+		552749B8C794C71F54BA077F /* Photos.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 115BEE9BDCD610896486E9DB /* Photos.framework */; };
+		5CD4892E2D52B4A4F7EEF11F /* SpeedLockPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73BBB29B4FA0F4B42A30BA20 /* SpeedLockPolicy.swift */; };
+		5D82213344468B8B9F4EA85E /* CoreLocationSpeedGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B36551F5EE3C5D889C854CC3 /* CoreLocationSpeedGuard.swift */; };
+		5ED0DFB90C71777EAAB08AA1 /* HomeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC3A3736A8B6CB9B5EF70A1F /* HomeDashboardView.swift */; };
+		6181BAFAC2D65FA6DA184CFD /* Estedad-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 70E617935BA3A949E7D99FFB /* Estedad-SemiBold.ttf */; };
+		630BDC52D4DD6FC6476FAA3A /* TestDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C316A9C08AA79DB9AA97F9AF /* TestDisplayView.swift */; };
+		641D06F826E626038A9FBF29 /* Estedad-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 70E617935BA3A949E7D99FFB /* Estedad-SemiBold.ttf */; };
+		66786C4CEA60A34590EA9E4A /* Estedad-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DFD2E8703D02F089ECD0A61C /* Estedad-ExtraBold.ttf */; };
+		67592611AC0A0D0A497B9829 /* CarDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D462336EA96AB95337D5538 /* CarDisplay.swift */; };
+		6B9BD61BCB72DB07893243AD /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E93EE8A5FC8CCE6D1C651D /* DiagnosticsView.swift */; };
+		6C1FDBC55EC13ABF72809CA5 /* SubtitleParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0D5AA33C558AC99ADF9471 /* SubtitleParser.swift */; };
+		7270B2E80A5E5DD8AA62B36C /* CarDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FDC1B315D66AAB857BCD428 /* CarDisplayTests.swift */; };
+		734D4019A8309808DE92F7A8 /* LiveCoverEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92539DC4CE7583A9E6A8A753 /* LiveCoverEngine.swift */; };
+		759A9CE2193E39048EB1A69A /* Estedad-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 281154470CE915251C3D33AC /* Estedad-Regular.ttf */; };
+		7A1571D7C66E1E7EC37B3327 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1AAD3873CB34445DB2792BA2 /* UniformTypeIdentifiers.framework */; };
+		7BB8F8516B31277BC9FF1E14 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E93790009347FECB6F02DC8 /* CarPlaySceneDelegate.swift */; };
+		8083C09E0BC23809D17DDAF2 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 60142EB6AEF19561A470DD14 /* WebKit.framework */; };
+		8136718A39FDCB7BC47E250C /* Estedad-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 01BE22B5689965F1E758CA41 /* Estedad-Bold.ttf */; };
+		83A037AF33417CDAE88C23F1 /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E93EE8A5FC8CCE6D1C651D /* DiagnosticsView.swift */; };
+		8B173212431C57556FEB32C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0D80ADC51B657C75D7B0F68F /* Assets.xcassets */; };
+		93641E3FB4D34129C06CF9E3 /* LiveCoverEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92539DC4CE7583A9E6A8A753 /* LiveCoverEngine.swift */; };
+		976B79FADBC23F0EFA4F7063 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D54658F7D9D81D1E009CA67 /* CoreLocation.framework */; };
+		9A7EE4282AB1FEC93DF0B170 /* PlaylistParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06FCB92C53DA7B5D8B8AB94D /* PlaylistParserTests.swift */; };
+		9CFA0E5DEC5DE9B63E0C9304 /* ScreenshotService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7D7D666C96C45C779492E3 /* ScreenshotService.swift */; };
+		9EA94F74973F936E46336E43 /* PhotosUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D3DAB38E949829CA9F8C0E4 /* PhotosUI.framework */; };
+		A4C202D4C76A25CCF93AE20B /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CC3343CE1D2C855D0F9DCA7 /* AVFoundation.framework */; };
+		A50FA877A1FA28D49D7648EB /* BrowserUrlPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDDB36E3F7161339AA3C7682 /* BrowserUrlPolicy.swift */; };
+		A545FE3641A4ED715BDABD8E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53DC577EE50F6BD6556FA99D /* AppDelegate.swift */; };
+		A54C8DFD7C04F5794EC64217 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8744BCF87BAFA3A5059FFD44 /* MediaPlayer.framework */; };
+		A5E13F9742360769D46651A5 /* test-pattern.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = B87BF02A35170D480CB72EFA /* test-pattern.mp4 */; };
+		A875869471453429DCF205B7 /* Estedad-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DFD2E8703D02F089ECD0A61C /* Estedad-ExtraBold.ttf */; };
+		AD0401A58783F91E429E5747 /* PlaylistParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACA9016EC518D655D5871BBE /* PlaylistParser.swift */; };
+		AEF8BC6A8AF8BCED5DF0B369 /* Estedad-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF6C42CA9AAD869524A89773 /* Estedad-Medium.ttf */; };
+		BAD9ED4895D2045FCEAB7841 /* KhsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C56406F036B26734533E8FA7 /* KhsComponents.swift */; };
+		BB474B762874F54075FFF34B /* SharedPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDABA90CC2A7D9BC58DC994A /* SharedPlayer.swift */; };
+		BCBC7E0B2F59C1871E9F78CD /* SpeedLockPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92E35A0E4DA8E147A4E0C948 /* SpeedLockPolicyTests.swift */; };
+		BD70E16AEB29EFA9D87DFDA9 /* test-pattern.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = B87BF02A35170D480CB72EFA /* test-pattern.mp4 */; };
+		C4964E717A675030A712D48F /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D54658F7D9D81D1E009CA67 /* CoreLocation.framework */; };
+		C510C6605EC2CA202ABD8C65 /* CarSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632D59B32EA8BBCF58222252 /* CarSetupView.swift */; };
+		C7707F7598424B64EFA9BB28 /* BrowserUrlPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDDB36E3F7161339AA3C7682 /* BrowserUrlPolicy.swift */; };
+		CAC60E5A3F39CCEB64B5960C /* BrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BBFAB6EFE99D58D5DC2AEB /* BrowserView.swift */; };
+		CC217FD5E8F9E953E76D56DF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DC5D06703B4440A1F2763D8 /* SettingsView.swift */; };
+		CCFD159A1EAFA5B3C0756664 /* browser-about.html in Resources */ = {isa = PBXBuildFile; fileRef = A41F50129E4A2C4300EC7534 /* browser-about.html */; };
+		CD3B24D6E03FCAFCCD210A0F /* browser-help.html in Resources */ = {isa = PBXBuildFile; fileRef = 40F6FE4841A5CE9A51E63A9F /* browser-help.html */; };
+		D0ABD5C4C573E798A9C903B5 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E93790009347FECB6F02DC8 /* CarPlaySceneDelegate.swift */; };
+		D3EB04A2C3859C1149A8FD08 /* SpeedLockPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73BBB29B4FA0F4B42A30BA20 /* SpeedLockPolicy.swift */; };
+		D6B1CAFB7FE9B0B2F2CB6BCF /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2CC3343CE1D2C855D0F9DCA7 /* AVFoundation.framework */; };
+		DA693101285488BDB35FFA06 /* Estedad-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 281154470CE915251C3D33AC /* Estedad-Regular.ttf */; };
+		DB7CB1B57BA469B231BC1D21 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0D80ADC51B657C75D7B0F68F /* Assets.xcassets */; };
+		DE878B2F3BCB50A6D9CAFBE6 /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6AD83AC010DC0C53C056C944 /* AVKit.framework */; };
+		DF600C537EA05301814375DD /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DC5D06703B4440A1F2763D8 /* SettingsView.swift */; };
+		E4DB57E43500AAEDCAE75BBB /* CoreLocationSpeedGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B36551F5EE3C5D889C854CC3 /* CoreLocationSpeedGuard.swift */; };
+		E76660E9031B021723FFD713 /* SharedPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDABA90CC2A7D9BC58DC994A /* SharedPlayer.swift */; };
+		E86A575D49E2582C4A0963CF /* RootAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2176B32892465D9CD2CCA76C /* RootAppView.swift */; };
+		E9EB4DCA4D5659208F864536 /* KhsTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = D352B8215C0165FA1296420A /* KhsTokens.swift */; };
+		EA387F9B3D1253B85322471E /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 223206752134C2B9235E4750 /* AppSettings.swift */; };
+		EC707B01B0A24D2B61DE059B /* PhoneSceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F03E79F2744DB3E2B7FDB8 /* PhoneSceneDelegate.swift */; };
+		ED118D85847FD1E56EF3EE52 /* HomeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC3A3736A8B6CB9B5EF70A1F /* HomeDashboardView.swift */; };
+		F50A6823649B237BFB3F2615 /* CarDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D462336EA96AB95337D5538 /* CarDisplay.swift */; };
+		F83E61228E70D61083E34242 /* PlaylistParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACA9016EC518D655D5871BBE /* PlaylistParser.swift */; };
+		F91AB5FAE32EEF1D41D054C7 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 223206752134C2B9235E4750 /* AppSettings.swift */; };
+		F9FE11557AA28132A1E25065 /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6AD83AC010DC0C53C056C944 /* AVKit.framework */; };
+		FC371F4E825B9B5A324F1B1B /* SubtitleParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0D5AA33C558AC99ADF9471 /* SubtitleParser.swift */; };
+		FD1D4E0CAD27E8FD22E1BE90 /* CarVideoSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61E0728EF1288CEB8FF9680C /* CarVideoSurfaceView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B61791109FA28252D2C59E08 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DB35138C4DA9A6231F052E49 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D5147B6FC9B846B22A2A3437;
+			remoteInfo = CarScreenPlay;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01839EDABC796668E06D1236 /* CarScreenPlayTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CarScreenPlayTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		01BE22B5689965F1E758CA41 /* Estedad-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Estedad-Bold.ttf"; sourceTree = "<group>"; };
+		01E93EE8A5FC8CCE6D1C651D /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
+		06FCB92C53DA7B5D8B8AB94D /* PlaylistParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistParserTests.swift; sourceTree = "<group>"; };
+		0D80ADC51B657C75D7B0F68F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0FCEC76C041E0DB4CB7DA82D /* CarPlay.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CarPlay.framework; path = System/Library/Frameworks/CarPlay.framework; sourceTree = SDKROOT; };
+		115BEE9BDCD610896486E9DB /* Photos.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Photos.framework; path = System/Library/Frameworks/Photos.framework; sourceTree = SDKROOT; };
+		19373A06C916A36AA9FA9AE3 /* SubtitleParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleParserTests.swift; sourceTree = "<group>"; };
+		1AAD3873CB34445DB2792BA2 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
+		1E93790009347FECB6F02DC8 /* CarPlaySceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlaySceneDelegate.swift; sourceTree = "<group>"; };
+		1FDC1B315D66AAB857BCD428 /* CarDisplayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarDisplayTests.swift; sourceTree = "<group>"; };
+		2176B32892465D9CD2CCA76C /* RootAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootAppView.swift; sourceTree = "<group>"; };
+		223206752134C2B9235E4750 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		281154470CE915251C3D33AC /* Estedad-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Estedad-Regular.ttf"; sourceTree = "<group>"; };
+		2CC3343CE1D2C855D0F9DCA7 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		40F6FE4841A5CE9A51E63A9F /* browser-help.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "browser-help.html"; sourceTree = "<group>"; };
+		52E281E514C95E60DC0C9762 /* PlaybackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackView.swift; sourceTree = "<group>"; };
+		53DC577EE50F6BD6556FA99D /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		563EA46B7176886F815ECAB5 /* CarScreenPlay.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CarScreenPlay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		60142EB6AEF19561A470DD14 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		61E0728EF1288CEB8FF9680C /* CarVideoSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarVideoSurfaceView.swift; sourceTree = "<group>"; };
+		632D59B32EA8BBCF58222252 /* CarSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarSetupView.swift; sourceTree = "<group>"; };
+		6AD83AC010DC0C53C056C944 /* AVKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVKit.framework; path = System/Library/Frameworks/AVKit.framework; sourceTree = SDKROOT; };
+		70E617935BA3A949E7D99FFB /* Estedad-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Estedad-SemiBold.ttf"; sourceTree = "<group>"; };
+		726F44AC0C9452B53F88C345 /* BrowserUrlPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserUrlPolicyTests.swift; sourceTree = "<group>"; };
+		73BBB29B4FA0F4B42A30BA20 /* SpeedLockPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedLockPolicy.swift; sourceTree = "<group>"; };
+		7A7D7D666C96C45C779492E3 /* ScreenshotService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotService.swift; sourceTree = "<group>"; };
+		7D462336EA96AB95337D5538 /* CarDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarDisplay.swift; sourceTree = "<group>"; };
+		8744BCF87BAFA3A5059FFD44 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
+		87B46AB1F65104C493D18EAE /* AirPlayScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayScreenView.swift; sourceTree = "<group>"; };
+		8E6B816E2274C8004A36DED6 /* CarScreenPlayPersonal.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CarScreenPlayPersonal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		92539DC4CE7583A9E6A8A753 /* LiveCoverEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCoverEngine.swift; sourceTree = "<group>"; };
+		92E35A0E4DA8E147A4E0C948 /* SpeedLockPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedLockPolicyTests.swift; sourceTree = "<group>"; };
+		934E6AC92A83EC2CE2AA8556 /* test-subtitles-fa.srt */ = {isa = PBXFileReference; path = "test-subtitles-fa.srt"; sourceTree = "<group>"; };
+		97DAE3B6F6C7B6DF2358BE84 /* DiagnosticsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsModel.swift; sourceTree = "<group>"; };
+		9D3DAB38E949829CA9F8C0E4 /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = System/Library/Frameworks/PhotosUI.framework; sourceTree = SDKROOT; };
+		9D54658F7D9D81D1E009CA67 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		9DC5D06703B4440A1F2763D8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A41F50129E4A2C4300EC7534 /* browser-about.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "browser-about.html"; sourceTree = "<group>"; };
+		ACA9016EC518D655D5871BBE /* PlaylistParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistParser.swift; sourceTree = "<group>"; };
+		B36551F5EE3C5D889C854CC3 /* CoreLocationSpeedGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreLocationSpeedGuard.swift; sourceTree = "<group>"; };
+		B87BF02A35170D480CB72EFA /* test-pattern.mp4 */ = {isa = PBXFileReference; path = "test-pattern.mp4"; sourceTree = "<group>"; };
+		C316A9C08AA79DB9AA97F9AF /* TestDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestDisplayView.swift; sourceTree = "<group>"; };
+		C56406F036B26734533E8FA7 /* KhsComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KhsComponents.swift; sourceTree = "<group>"; };
+		CDABA90CC2A7D9BC58DC994A /* SharedPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPlayer.swift; sourceTree = "<group>"; };
+		D2F03E79F2744DB3E2B7FDB8 /* PhoneSceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSceneDelegate.swift; sourceTree = "<group>"; };
+		D352B8215C0165FA1296420A /* KhsTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KhsTokens.swift; sourceTree = "<group>"; };
+		D6BBFAB6EFE99D58D5DC2AEB /* BrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserView.swift; sourceTree = "<group>"; };
+		DC3A3736A8B6CB9B5EF70A1F /* HomeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboardView.swift; sourceTree = "<group>"; };
+		DE0D5AA33C558AC99ADF9471 /* SubtitleParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleParser.swift; sourceTree = "<group>"; };
+		DF6C42CA9AAD869524A89773 /* Estedad-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Estedad-Medium.ttf"; sourceTree = "<group>"; };
+		DFD2E8703D02F089ECD0A61C /* Estedad-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Estedad-ExtraBold.ttf"; sourceTree = "<group>"; };
+		FDDB36E3F7161339AA3C7682 /* BrowserUrlPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserUrlPolicy.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4DD38FF34CB69DC0CFFA56F6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				338357B6FBD158C9DA44590B /* CarPlay.framework in Frameworks */,
+				D6B1CAFB7FE9B0B2F2CB6BCF /* AVFoundation.framework in Frameworks */,
+				F9FE11557AA28132A1E25065 /* AVKit.framework in Frameworks */,
+				A54C8DFD7C04F5794EC64217 /* MediaPlayer.framework in Frameworks */,
+				976B79FADBC23F0EFA4F7063 /* CoreLocation.framework in Frameworks */,
+				8083C09E0BC23809D17DDAF2 /* WebKit.framework in Frameworks */,
+				4756CE9E7F4844E3A20145B1 /* Photos.framework in Frameworks */,
+				50E6B64088B66ABD24A7FC15 /* PhotosUI.framework in Frameworks */,
+				20B56E3C4564CBFBB6C718AF /* UniformTypeIdentifiers.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9BF7798D2391E7A6A5D0024 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DD19EC5A40516D4A13253F2 /* CarPlay.framework in Frameworks */,
+				A4C202D4C76A25CCF93AE20B /* AVFoundation.framework in Frameworks */,
+				DE878B2F3BCB50A6D9CAFBE6 /* AVKit.framework in Frameworks */,
+				49A6E78D8353F42FF1B50A88 /* MediaPlayer.framework in Frameworks */,
+				C4964E717A675030A712D48F /* CoreLocation.framework in Frameworks */,
+				133108A1CA6FEA75A8BB78AF /* WebKit.framework in Frameworks */,
+				552749B8C794C71F54BA077F /* Photos.framework in Frameworks */,
+				9EA94F74973F936E46336E43 /* PhotosUI.framework in Frameworks */,
+				7A1571D7C66E1E7EC37B3327 /* UniformTypeIdentifiers.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		02E0D065921BC32C1B05D27E /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				726F44AC0C9452B53F88C345 /* BrowserUrlPolicyTests.swift */,
+				1FDC1B315D66AAB857BCD428 /* CarDisplayTests.swift */,
+				06FCB92C53DA7B5D8B8AB94D /* PlaylistParserTests.swift */,
+				92E35A0E4DA8E147A4E0C948 /* SpeedLockPolicyTests.swift */,
+				19373A06C916A36AA9FA9AE3 /* SubtitleParserTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		08422918A065771AB4BBC567 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				808E2D82D2F51300593A1948 /* AirPlay */,
+				444CE8E49711D436E970D11C /* Browser */,
+				EDC543FFA7B5C2BCFDAACC4A /* CarSetup */,
+				57765F161D53FB079031BFFD /* Diagnostics */,
+				99172C9BA3404E5D93EFC874 /* Home */,
+				97FBCBDBBED41770AB6EBC2A /* Playback */,
+				49088487F65DC771A891036C /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		35A05C2DE0CB89557A95EFF5 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				C9EEA7613D89972F79B1649B /* App */,
+				D88B81C9A8BA20218C025CD8 /* CarPlay */,
+				B7B7039B5E41A1CAABAE60E8 /* Core */,
+				08422918A065771AB4BBC567 /* Features */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		3C91E700246E1D0FEE227ABB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				223206752134C2B9235E4750 /* AppSettings.swift */,
+				7D462336EA96AB95337D5538 /* CarDisplay.swift */,
+				97DAE3B6F6C7B6DF2358BE84 /* DiagnosticsModel.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		444CE8E49711D436E970D11C /* Browser */ = {
+			isa = PBXGroup;
+			children = (
+				D6BBFAB6EFE99D58D5DC2AEB /* BrowserView.swift */,
+			);
+			path = Browser;
+			sourceTree = "<group>";
+		};
+		49088487F65DC771A891036C /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				9DC5D06703B4440A1F2763D8 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		4D4ECAFA11E5023DA86846C9 /* Safety */ = {
+			isa = PBXGroup;
+			children = (
+				B36551F5EE3C5D889C854CC3 /* CoreLocationSpeedGuard.swift */,
+				73BBB29B4FA0F4B42A30BA20 /* SpeedLockPolicy.swift */,
+			);
+			path = Safety;
+			sourceTree = "<group>";
+		};
+		57765F161D53FB079031BFFD /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				01E93EE8A5FC8CCE6D1C651D /* DiagnosticsView.swift */,
+				C316A9C08AA79DB9AA97F9AF /* TestDisplayView.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
+		70EF352490A955CFB6CD2432 /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				FDDB36E3F7161339AA3C7682 /* BrowserUrlPolicy.swift */,
+				92539DC4CE7583A9E6A8A753 /* LiveCoverEngine.swift */,
+				ACA9016EC518D655D5871BBE /* PlaylistParser.swift */,
+				CDABA90CC2A7D9BC58DC994A /* SharedPlayer.swift */,
+				DE0D5AA33C558AC99ADF9471 /* SubtitleParser.swift */,
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		77182803AE8C334FFEC0B702 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				01BE22B5689965F1E758CA41 /* Estedad-Bold.ttf */,
+				DFD2E8703D02F089ECD0A61C /* Estedad-ExtraBold.ttf */,
+				DF6C42CA9AAD869524A89773 /* Estedad-Medium.ttf */,
+				281154470CE915251C3D33AC /* Estedad-Regular.ttf */,
+				70E617935BA3A949E7D99FFB /* Estedad-SemiBold.ttf */,
+			);
+			name = Fonts;
+			path = Resources/Fonts;
+			sourceTree = "<group>";
+		};
+		78C9FB7ABBBAA71210D222EE /* Web */ = {
+			isa = PBXGroup;
+			children = (
+				A41F50129E4A2C4300EC7534 /* browser-about.html */,
+				40F6FE4841A5CE9A51E63A9F /* browser-help.html */,
+			);
+			name = Web;
+			path = Resources/Web;
+			sourceTree = "<group>";
+		};
+		7F60D73443FF5392D893CDAC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0D80ADC51B657C75D7B0F68F /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		808E2D82D2F51300593A1948 /* AirPlay */ = {
+			isa = PBXGroup;
+			children = (
+				87B46AB1F65104C493D18EAE /* AirPlayScreenView.swift */,
+			);
+			path = AirPlay;
+			sourceTree = "<group>";
+		};
+		8DF01805EFAC0CDEA72E9D52 = {
+			isa = PBXGroup;
+			children = (
+				77182803AE8C334FFEC0B702 /* Fonts */,
+				BE0F44A74CBC536F14B301D4 /* Media */,
+				7F60D73443FF5392D893CDAC /* Resources */,
+				35A05C2DE0CB89557A95EFF5 /* Sources */,
+				02E0D065921BC32C1B05D27E /* Tests */,
+				78C9FB7ABBBAA71210D222EE /* Web */,
+				F120E983B83F86529EF9CDF8 /* Frameworks */,
+				EA6CACA5B0B265D5D9115160 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		97FBCBDBBED41770AB6EBC2A /* Playback */ = {
+			isa = PBXGroup;
+			children = (
+				52E281E514C95E60DC0C9762 /* PlaybackView.swift */,
+			);
+			path = Playback;
+			sourceTree = "<group>";
+		};
+		99172C9BA3404E5D93EFC874 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				DC3A3736A8B6CB9B5EF70A1F /* HomeDashboardView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		AC147ECF24DC1459F76DB573 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				C56406F036B26734533E8FA7 /* KhsComponents.swift */,
+				D352B8215C0165FA1296420A /* KhsTokens.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		B7B7039B5E41A1CAABAE60E8 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				AC147ECF24DC1459F76DB573 /* DesignSystem */,
+				70EF352490A955CFB6CD2432 /* Media */,
+				3C91E700246E1D0FEE227ABB /* Models */,
+				4D4ECAFA11E5023DA86846C9 /* Safety */,
+				D70FFD615CA77DD6CFBD6DEF /* Utilities */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		BE0F44A74CBC536F14B301D4 /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				B87BF02A35170D480CB72EFA /* test-pattern.mp4 */,
+				934E6AC92A83EC2CE2AA8556 /* test-subtitles-fa.srt */,
+			);
+			name = Media;
+			path = Resources/Media;
+			sourceTree = "<group>";
+		};
+		C9EEA7613D89972F79B1649B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				53DC577EE50F6BD6556FA99D /* AppDelegate.swift */,
+				D2F03E79F2744DB3E2B7FDB8 /* PhoneSceneDelegate.swift */,
+				2176B32892465D9CD2CCA76C /* RootAppView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D70FFD615CA77DD6CFBD6DEF /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				7A7D7D666C96C45C779492E3 /* ScreenshotService.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		D88B81C9A8BA20218C025CD8 /* CarPlay */ = {
+			isa = PBXGroup;
+			children = (
+				1E93790009347FECB6F02DC8 /* CarPlaySceneDelegate.swift */,
+				61E0728EF1288CEB8FF9680C /* CarVideoSurfaceView.swift */,
+			);
+			path = CarPlay;
+			sourceTree = "<group>";
+		};
+		EA6CACA5B0B265D5D9115160 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				563EA46B7176886F815ECAB5 /* CarScreenPlay.app */,
+				8E6B816E2274C8004A36DED6 /* CarScreenPlayPersonal.app */,
+				01839EDABC796668E06D1236 /* CarScreenPlayTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EDC543FFA7B5C2BCFDAACC4A /* CarSetup */ = {
+			isa = PBXGroup;
+			children = (
+				632D59B32EA8BBCF58222252 /* CarSetupView.swift */,
+			);
+			path = CarSetup;
+			sourceTree = "<group>";
+		};
+		F120E983B83F86529EF9CDF8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2CC3343CE1D2C855D0F9DCA7 /* AVFoundation.framework */,
+				6AD83AC010DC0C53C056C944 /* AVKit.framework */,
+				0FCEC76C041E0DB4CB7DA82D /* CarPlay.framework */,
+				9D54658F7D9D81D1E009CA67 /* CoreLocation.framework */,
+				8744BCF87BAFA3A5059FFD44 /* MediaPlayer.framework */,
+				115BEE9BDCD610896486E9DB /* Photos.framework */,
+				9D3DAB38E949829CA9F8C0E4 /* PhotosUI.framework */,
+				1AAD3873CB34445DB2792BA2 /* UniformTypeIdentifiers.framework */,
+				60142EB6AEF19561A470DD14 /* WebKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D5147B6FC9B846B22A2A3437 /* CarScreenPlay */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A99F451785549DD77691766 /* Build configuration list for PBXNativeTarget "CarScreenPlay" */;
+			buildPhases = (
+				ED2F049114893C4667C5B647 /* Sources */,
+				98E77B02B49FF5A36AB5B2AD /* Resources */,
+				D9BF7798D2391E7A6A5D0024 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CarScreenPlay;
+			packageProductDependencies = (
+			);
+			productName = CarScreenPlay;
+			productReference = 563EA46B7176886F815ECAB5 /* CarScreenPlay.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DD2F5B2EAEC16EA5485D92C0 /* CarScreenPlayTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EB0BA6BD32B9A9E868145CA7 /* Build configuration list for PBXNativeTarget "CarScreenPlayTests" */;
+			buildPhases = (
+				2DE7B5237315375A1A1AB49D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C2569A28D137596B183CF8D3 /* PBXTargetDependency */,
+			);
+			name = CarScreenPlayTests;
+			packageProductDependencies = (
+			);
+			productName = CarScreenPlayTests;
+			productReference = 01839EDABC796668E06D1236 /* CarScreenPlayTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DE7FCD28CAE519E418874A4E /* CarScreenPlayPersonal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A104BEF5A84C927C5256122 /* Build configuration list for PBXNativeTarget "CarScreenPlayPersonal" */;
+			buildPhases = (
+				5CB7CB7E94A3570D687F1A07 /* Sources */,
+				B37428A95F7A8C38B72D5B26 /* Resources */,
+				4DD38FF34CB69DC0CFFA56F6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CarScreenPlayPersonal;
+			packageProductDependencies = (
+			);
+			productName = CarScreenPlayPersonal;
+			productReference = 8E6B816E2274C8004A36DED6 /* CarScreenPlayPersonal.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DB35138C4DA9A6231F052E49 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = B83F725447360E7E2E4BF3CA /* Build configuration list for PBXProject "CarScreenPlay" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8DF01805EFAC0CDEA72E9D52;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EA6CACA5B0B265D5D9115160 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D5147B6FC9B846B22A2A3437 /* CarScreenPlay */,
+				DE7FCD28CAE519E418874A4E /* CarScreenPlayPersonal */,
+				DD2F5B2EAEC16EA5485D92C0 /* CarScreenPlayTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		98E77B02B49FF5A36AB5B2AD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB7CB1B57BA469B231BC1D21 /* Assets.xcassets in Resources */,
+				8136718A39FDCB7BC47E250C /* Estedad-Bold.ttf in Resources */,
+				66786C4CEA60A34590EA9E4A /* Estedad-ExtraBold.ttf in Resources */,
+				AEF8BC6A8AF8BCED5DF0B369 /* Estedad-Medium.ttf in Resources */,
+				759A9CE2193E39048EB1A69A /* Estedad-Regular.ttf in Resources */,
+				6181BAFAC2D65FA6DA184CFD /* Estedad-SemiBold.ttf in Resources */,
+				272688D8E51187FD8231281B /* browser-about.html in Resources */,
+				231D9F24616D8037FC52CE07 /* browser-help.html in Resources */,
+				A5E13F9742360769D46651A5 /* test-pattern.mp4 in Resources */,
+				2CF7C608E24F1791E1D67D0F /* test-subtitles-fa.srt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B37428A95F7A8C38B72D5B26 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B173212431C57556FEB32C6 /* Assets.xcassets in Resources */,
+				399095FBEC7BE1CFD524F04E /* Estedad-Bold.ttf in Resources */,
+				A875869471453429DCF205B7 /* Estedad-ExtraBold.ttf in Resources */,
+				307DE62DB3382FE5219A3271 /* Estedad-Medium.ttf in Resources */,
+				DA693101285488BDB35FFA06 /* Estedad-Regular.ttf in Resources */,
+				641D06F826E626038A9FBF29 /* Estedad-SemiBold.ttf in Resources */,
+				CCFD159A1EAFA5B3C0756664 /* browser-about.html in Resources */,
+				CD3B24D6E03FCAFCCD210A0F /* browser-help.html in Resources */,
+				BD70E16AEB29EFA9D87DFDA9 /* test-pattern.mp4 in Resources */,
+				32F237FEC8D1F896DB14B592 /* test-subtitles-fa.srt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2DE7B5237315375A1A1AB49D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02BE16173A58359A6821AEC6 /* BrowserUrlPolicyTests.swift in Sources */,
+				7270B2E80A5E5DD8AA62B36C /* CarDisplayTests.swift in Sources */,
+				9A7EE4282AB1FEC93DF0B170 /* PlaylistParserTests.swift in Sources */,
+				BCBC7E0B2F59C1871E9F78CD /* SpeedLockPolicyTests.swift in Sources */,
+				191CCCD7DB0E979708A2B8D7 /* SubtitleParserTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5CB7CB7E94A3570D687F1A07 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23F8D31CA09FEF4BBA59AEDA /* AirPlayScreenView.swift in Sources */,
+				28635CD50A7F357AFE5E8EDD /* AppDelegate.swift in Sources */,
+				F91AB5FAE32EEF1D41D054C7 /* AppSettings.swift in Sources */,
+				A50FA877A1FA28D49D7648EB /* BrowserUrlPolicy.swift in Sources */,
+				CAC60E5A3F39CCEB64B5960C /* BrowserView.swift in Sources */,
+				F50A6823649B237BFB3F2615 /* CarDisplay.swift in Sources */,
+				7BB8F8516B31277BC9FF1E14 /* CarPlaySceneDelegate.swift in Sources */,
+				C510C6605EC2CA202ABD8C65 /* CarSetupView.swift in Sources */,
+				FD1D4E0CAD27E8FD22E1BE90 /* CarVideoSurfaceView.swift in Sources */,
+				5D82213344468B8B9F4EA85E /* CoreLocationSpeedGuard.swift in Sources */,
+				3427CF2CB5FD571DCE5917D1 /* DiagnosticsModel.swift in Sources */,
+				83A037AF33417CDAE88C23F1 /* DiagnosticsView.swift in Sources */,
+				ED118D85847FD1E56EF3EE52 /* HomeDashboardView.swift in Sources */,
+				38ADCFAADF81DFE54EADF3DB /* KhsComponents.swift in Sources */,
+				E9EB4DCA4D5659208F864536 /* KhsTokens.swift in Sources */,
+				734D4019A8309808DE92F7A8 /* LiveCoverEngine.swift in Sources */,
+				EC707B01B0A24D2B61DE059B /* PhoneSceneDelegate.swift in Sources */,
+				1F36DEC3F7579BD16263C130 /* PlaybackView.swift in Sources */,
+				AD0401A58783F91E429E5747 /* PlaylistParser.swift in Sources */,
+				E86A575D49E2582C4A0963CF /* RootAppView.swift in Sources */,
+				9CFA0E5DEC5DE9B63E0C9304 /* ScreenshotService.swift in Sources */,
+				CC217FD5E8F9E953E76D56DF /* SettingsView.swift in Sources */,
+				BB474B762874F54075FFF34B /* SharedPlayer.swift in Sources */,
+				D3EB04A2C3859C1149A8FD08 /* SpeedLockPolicy.swift in Sources */,
+				FC371F4E825B9B5A324F1B1B /* SubtitleParser.swift in Sources */,
+				630BDC52D4DD6FC6476FAA3A /* TestDisplayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED2F049114893C4667C5B647 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2C902889B4C5ADE8B970FAF2 /* AirPlayScreenView.swift in Sources */,
+				A545FE3641A4ED715BDABD8E /* AppDelegate.swift in Sources */,
+				EA387F9B3D1253B85322471E /* AppSettings.swift in Sources */,
+				C7707F7598424B64EFA9BB28 /* BrowserUrlPolicy.swift in Sources */,
+				47EEFAAA60F6C9C04E291008 /* BrowserView.swift in Sources */,
+				67592611AC0A0D0A497B9829 /* CarDisplay.swift in Sources */,
+				D0ABD5C4C573E798A9C903B5 /* CarPlaySceneDelegate.swift in Sources */,
+				12B9660D5DA2DE96C0114CC3 /* CarSetupView.swift in Sources */,
+				0B0C238F95AD0E51F74E643A /* CarVideoSurfaceView.swift in Sources */,
+				E4DB57E43500AAEDCAE75BBB /* CoreLocationSpeedGuard.swift in Sources */,
+				1B177D937262FBB71A921D01 /* DiagnosticsModel.swift in Sources */,
+				6B9BD61BCB72DB07893243AD /* DiagnosticsView.swift in Sources */,
+				5ED0DFB90C71777EAAB08AA1 /* HomeDashboardView.swift in Sources */,
+				BAD9ED4895D2045FCEAB7841 /* KhsComponents.swift in Sources */,
+				1A7045EDA8953CD173F10DC5 /* KhsTokens.swift in Sources */,
+				93641E3FB4D34129C06CF9E3 /* LiveCoverEngine.swift in Sources */,
+				46154DDE22561ED6721A6920 /* PhoneSceneDelegate.swift in Sources */,
+				0A9F6742E77B431D3DCD57B9 /* PlaybackView.swift in Sources */,
+				F83E61228E70D61083E34242 /* PlaylistParser.swift in Sources */,
+				49D9F6D8855986FA2CFFEF96 /* RootAppView.swift in Sources */,
+				356C0F1D01641A560F95E9A1 /* ScreenshotService.swift in Sources */,
+				DF600C537EA05301814375DD /* SettingsView.swift in Sources */,
+				E76660E9031B021723FFD713 /* SharedPlayer.swift in Sources */,
+				5CD4892E2D52B4A4F7EEF11F /* SpeedLockPolicy.swift in Sources */,
+				6C1FDBC55EC13ABF72809CA5 /* SubtitleParser.swift in Sources */,
+				196DCF2765E6A2A225F124E5 /* TestDisplayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C2569A28D137596B183CF8D3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D5147B6FC9B846B22A2A3437 /* CarScreenPlay */;
+			targetProxy = B61791109FA28252D2C59E08 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2FE2AE6A6A2B4EFD276F4AA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/CarScreenPlay.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cartvlab.ios.personal;
+				PRODUCT_DISPLAY_NAME = "CarScreen Personal";
+				PRODUCT_NAME = CarScreenPlayPersonal;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		33853A6C6840910F477CD85A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/CarScreenPlay.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cartvlab.ios;
+				PRODUCT_DISPLAY_NAME = "CarScreen Play";
+				PRODUCT_NAME = CarScreenPlay;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DRIVING_LOCK";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3B5AE153BD764EFC57A77AA4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cartvlab.ios.tests;
+				PRODUCT_NAME = CarScreenPlayTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CarScreenPlay.app/CarScreenPlay";
+			};
+			name = Debug;
+		};
+		427FDD1079A4893F8EBC3C5E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		848A85E5D14163979F6D53D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/CarScreenPlay.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cartvlab.ios.personal;
+				PRODUCT_DISPLAY_NAME = "CarScreen Personal";
+				PRODUCT_NAME = CarScreenPlayPersonal;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AD2D010F24B14BD3D8AF4A34 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cartvlab.ios.tests;
+				PRODUCT_NAME = CarScreenPlayTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CarScreenPlay.app/CarScreenPlay";
+			};
+			name = Release;
+		};
+		AF7BC3E257D3FA791D6B34CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EBBBB07AAA816570228EF5DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/CarScreenPlay.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cartvlab.ios;
+				PRODUCT_DISPLAY_NAME = "CarScreen Play";
+				PRODUCT_NAME = CarScreenPlay;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DRIVING_LOCK";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A104BEF5A84C927C5256122 /* Build configuration list for PBXNativeTarget "CarScreenPlayPersonal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2FE2AE6A6A2B4EFD276F4AA6 /* Debug */,
+				848A85E5D14163979F6D53D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6A99F451785549DD77691766 /* Build configuration list for PBXNativeTarget "CarScreenPlay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EBBBB07AAA816570228EF5DB /* Debug */,
+				33853A6C6840910F477CD85A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B83F725447360E7E2E4BF3CA /* Build configuration list for PBXProject "CarScreenPlay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				427FDD1079A4893F8EBC3C5E /* Debug */,
+				AF7BC3E257D3FA791D6B34CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EB0BA6BD32B9A9E868145CA7 /* Build configuration list for PBXNativeTarget "CarScreenPlayTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B5AE153BD764EFC57A77AA4 /* Debug */,
+				AD2D010F24B14BD3D8AF4A34 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DB35138C4DA9A6231F052E49 /* Project object */;
+}
