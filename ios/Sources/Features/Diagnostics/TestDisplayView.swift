@@ -53,7 +53,7 @@ public struct TestDisplayView: View {
                     HStack {
                         KhsBadge("CADISPLAYLINK", containerColor: colors.lime, contentColor: colors.limeInk)
                         Spacer()
-                        Text("\(UIScreen.main.maximumFramesPerSecond) Hz max")
+                        Text("\(ExternalDisplayMonitor.shared.primaryMaxFramesPerSecond) Hz max")
                             .font(KhsFont.labelMedium)
                             .foregroundStyle(colors.darkCardMuted)
                     }

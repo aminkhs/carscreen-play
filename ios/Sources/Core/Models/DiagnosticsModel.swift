@@ -153,10 +153,7 @@ public final class DiagnosticsStore: ObservableObject {
             ? "Default Speaker"
             : outputs.map { "\($0.portName) (\($0.portType.rawValue))" }.joined(separator: ", ")
 
-        let externalScenes = UIApplication.shared.connectedScenes.filter {
-            $0.session.role == .windowExternalDisplayNonInteractive || $0 is CPTemplateApplicationScene
-        }.count
-        let externalCount = max(0, UIScreen.screens.count - 1) + externalScenes
+        let externalCount = ExternalDisplayMonitor.shared.externalDisplayCount
 
         return DeviceFacts(
             appName: BuildConfig.appDisplayName,

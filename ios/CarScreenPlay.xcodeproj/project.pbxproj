@@ -32,6 +32,7 @@
 		38ADCFAADF81DFE54EADF3DB /* KhsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C56406F036B26734533E8FA7 /* KhsComponents.swift */; };
 		399095FBEC7BE1CFD524F04E /* Estedad-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 01BE22B5689965F1E758CA41 /* Estedad-Bold.ttf */; };
 		3DD19EC5A40516D4A13253F2 /* CarPlay.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0FCEC76C041E0DB4CB7DA82D /* CarPlay.framework */; };
+		41A07D9F8D40A27D567D8E40 /* ExternalDisplayMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D36723B19A95DB8CFE4CA2A1 /* ExternalDisplayMonitor.swift */; };
 		46154DDE22561ED6721A6920 /* PhoneSceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F03E79F2744DB3E2B7FDB8 /* PhoneSceneDelegate.swift */; };
 		4756CE9E7F4844E3A20145B1 /* Photos.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 115BEE9BDCD610896486E9DB /* Photos.framework */; };
 		47EEFAAA60F6C9C04E291008 /* BrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BBFAB6EFE99D58D5DC2AEB /* BrowserView.swift */; };
@@ -77,6 +78,7 @@
 		BD70E16AEB29EFA9D87DFDA9 /* test-pattern.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = B87BF02A35170D480CB72EFA /* test-pattern.mp4 */; };
 		C4964E717A675030A712D48F /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D54658F7D9D81D1E009CA67 /* CoreLocation.framework */; };
 		C510C6605EC2CA202ABD8C65 /* CarSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632D59B32EA8BBCF58222252 /* CarSetupView.swift */; };
+		C720224963EC3A1B50DF98FD /* ExternalDisplayMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D36723B19A95DB8CFE4CA2A1 /* ExternalDisplayMonitor.swift */; };
 		C7707F7598424B64EFA9BB28 /* BrowserUrlPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDDB36E3F7161339AA3C7682 /* BrowserUrlPolicy.swift */; };
 		CAC60E5A3F39CCEB64B5960C /* BrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BBFAB6EFE99D58D5DC2AEB /* BrowserView.swift */; };
 		CC217FD5E8F9E953E76D56DF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DC5D06703B4440A1F2763D8 /* SettingsView.swift */; };
@@ -162,6 +164,7 @@
 		CDABA90CC2A7D9BC58DC994A /* SharedPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPlayer.swift; sourceTree = "<group>"; };
 		D2F03E79F2744DB3E2B7FDB8 /* PhoneSceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSceneDelegate.swift; sourceTree = "<group>"; };
 		D352B8215C0165FA1296420A /* KhsTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KhsTokens.swift; sourceTree = "<group>"; };
+		D36723B19A95DB8CFE4CA2A1 /* ExternalDisplayMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDisplayMonitor.swift; sourceTree = "<group>"; };
 		D6BBFAB6EFE99D58D5DC2AEB /* BrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserView.swift; sourceTree = "<group>"; };
 		DC3A3736A8B6CB9B5EF70A1F /* HomeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboardView.swift; sourceTree = "<group>"; };
 		DE0D5AA33C558AC99ADF9471 /* SubtitleParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleParser.swift; sourceTree = "<group>"; };
@@ -412,6 +415,7 @@
 		D70FFD615CA77DD6CFBD6DEF /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				D36723B19A95DB8CFE4CA2A1 /* ExternalDisplayMonitor.swift */,
 				7A7D7D666C96C45C779492E3 /* ScreenshotService.swift */,
 			);
 			path = Utilities;
@@ -617,6 +621,7 @@
 				5D82213344468B8B9F4EA85E /* CoreLocationSpeedGuard.swift in Sources */,
 				3427CF2CB5FD571DCE5917D1 /* DiagnosticsModel.swift in Sources */,
 				83A037AF33417CDAE88C23F1 /* DiagnosticsView.swift in Sources */,
+				41A07D9F8D40A27D567D8E40 /* ExternalDisplayMonitor.swift in Sources */,
 				ED118D85847FD1E56EF3EE52 /* HomeDashboardView.swift in Sources */,
 				38ADCFAADF81DFE54EADF3DB /* KhsComponents.swift in Sources */,
 				E9EB4DCA4D5659208F864536 /* KhsTokens.swift in Sources */,
@@ -650,6 +655,7 @@
 				E4DB57E43500AAEDCAE75BBB /* CoreLocationSpeedGuard.swift in Sources */,
 				1B177D937262FBB71A921D01 /* DiagnosticsModel.swift in Sources */,
 				6B9BD61BCB72DB07893243AD /* DiagnosticsView.swift in Sources */,
+				C720224963EC3A1B50DF98FD /* ExternalDisplayMonitor.swift in Sources */,
 				5ED0DFB90C71777EAAB08AA1 /* HomeDashboardView.swift in Sources */,
 				BAD9ED4895D2045FCEAB7841 /* KhsComponents.swift in Sources */,
 				1A7045EDA8953CD173F10DC5 /* KhsTokens.swift in Sources */,

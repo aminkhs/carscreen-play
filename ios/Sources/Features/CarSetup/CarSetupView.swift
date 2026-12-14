@@ -56,7 +56,7 @@ public struct CarSetupView: View {
 
     private var connectionHeroCard: some View {
         let connected = carPlayState.isConnected
-        let externalDisplays = max(0, UIScreen.screens.count - 1)
+        let externalDisplays = ExternalDisplayMonitor.shared.externalDisplayCount
         return KhsCard(tone: connected ? .success : .sky) {
             HStack {
                 KhsBadge(

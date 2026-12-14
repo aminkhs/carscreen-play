@@ -22,7 +22,7 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
     private let speedGuard = CoreLocationSpeedGuard.shared
     private let liveCover = LiveCoverEngine.shared
 
-    nonisolated public override init() {
+    public override init() {
         super.init()
     }
 

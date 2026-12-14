@@ -5,8 +5,7 @@ public struct AirPlayScreenView: View {
     @Environment(\.khsColors) private var colors
     @ObservedObject private var displayStore = SharedCarDisplayStore.shared
     @ObservedObject private var playerStore = SharedPlayer.shared
-
-    @State private var screenCount: Int = UIScreen.screens.count
+    @ObservedObject private var displayMonitor = ExternalDisplayMonitor.shared
 
     public init() {}
 
@@ -22,11 +21,11 @@ public struct AirPlayScreenView: View {
                         .foregroundStyle(colors.muted)
                 }
 
-                KhsCard(tone: screenCount > 1 ? .success : .sky) {
+                KhsCard(tone: displayMonitor.hasExternalDisplay ? .success : .sky) {
                     HStack {
                         KhsBadge(
-                            screenCount > 1 ? "EXTERNAL DISPLAY ACTIVE" : "READY TO ROUTE",
-                            containerColor: screenCount > 1 ? colors.success : colors.skyInk,
+                            displayMonitor.hasExternalDisplay ? "EXTERNAL DISPLAY ACTIVE" : "READY TO ROUTE",
+                            containerColor: displayMonitor.hasExternalDisplay ? colors.success : colors.skyInk,
                             contentColor: .white
                         )
                         Spacer()
@@ -35,7 +34,7 @@ public struct AirPlayScreenView: View {
                             .background(colors.lime, in: Circle())
                     }
 
-                    Text(screenCount > 1 ? "\(screenCount - 1) external display connected" : "Tap the AirPlay icon to choose a display")
+                    Text(displayMonitor.hasExternalDisplay ? "\(max(1, displayMonitor.externalDisplayCount)) external display connected" : "Tap the AirPlay icon to choose a display")
                         .font(KhsFont.titleLarge)
 
                     Text("Active track: \(playerStore.currentEntry?.title ?? "None selected") · \(playerStore.isPlaying ? "Playing" : "Paused")")
@@ -46,13 +45,13 @@ public struct AirPlayScreenView: View {
                     Text("Live External Display Facts")
                         .font(KhsFont.titleMedium)
 
-                    factRow("Connected UIScreens", "\(screenCount)")
+                    factRow("Connected Screens", "\(displayMonitor.connectedScreenCount)")
                     factRow("CarPlay Template Scene", CarPlayConnectionState.shared.isConnected ? "Connected" : "Standby")
                     factRow("AirPlay Policy", "AVAudioSession .playback + allowsExternalPlayback")
                     factRow("Car Surface Layout", "\(displayStore.display.layout.label) (\(displayStore.display.fit.label))")
 
                     KhsOutlineButton("Refresh screen detection", systemImage: "arrow.clockwise") {
-                        screenCount = UIScreen.screens.count
+                        displayMonitor.refresh()
                     }
                 }
 
@@ -66,11 +65,8 @@ public struct AirPlayScreenView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
         }
-        .onReceive(NotificationCenter.default.publisher(for: UIScreen.didConnectNotification)) { _ in
-            screenCount = UIScreen.screens.count
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIScreen.didDisconnectNotification)) { _ in
-            screenCount = UIScreen.screens.count
+        .onAppear {
+            displayMonitor.refresh()
         }
     }
 

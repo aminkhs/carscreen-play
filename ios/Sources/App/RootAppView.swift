@@ -39,6 +39,7 @@ public struct RootAppView: View {
     @ObservedObject private var playerStore = SharedPlayer.shared
     @ObservedObject private var carPlayState = CarPlayConnectionState.shared
     @ObservedObject private var diagnosticsStore = DiagnosticsStore.shared
+    @ObservedObject private var displayMonitor = ExternalDisplayMonitor.shared
 
     @State private var route: AppRoute
     @State private var isFullscreen: Bool = false
@@ -165,7 +166,7 @@ public struct RootAppView: View {
             HomeDashboardView(
                 carPlayConnected: carPlayState.isConnected,
                 playlistCount: playerStore.entries.count,
-                airPlayActive: UIScreen.screens.count > 1,
+                airPlayActive: displayMonitor.hasExternalDisplay,
                 observationCount: diagnosticsStore.observations.count,
                 onNavigate: navigate(to:)
             )

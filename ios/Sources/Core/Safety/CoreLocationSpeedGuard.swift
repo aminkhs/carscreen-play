@@ -19,12 +19,13 @@ public final class CoreLocationSpeedGuard: NSObject, ObservableObject, CLLocatio
 
     public override init() {
         self.authorizationStatus = manager.authorizationStatus
-        self.locationServicesEnabled = CLLocationManager.locationServicesEnabled()
+        self.locationServicesEnabled = true
         super.init()
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyBestForNavigation
         manager.distanceFilter = kCLDistanceFilterNone
         manager.activityType = .automotiveNavigation
+        refreshLocationServicesEnabled()
     }
 
     public var hasLocationPermission: Bool {
@@ -76,8 +77,19 @@ public final class CoreLocationSpeedGuard: NSObject, ObservableObject, CLLocatio
 
     public func refreshAvailability() {
         authorizationStatus = manager.authorizationStatus
-        locationServicesEnabled = CLLocationManager.locationServicesEnabled()
+        refreshLocationServicesEnabled()
         evaluate()
+    }
+
+    private func refreshLocationServicesEnabled() {
+        Task.detached(priority: .utility) { [weak self] in
+            let enabled = CLLocationManager.locationServicesEnabled()
+            await MainActor.run { [weak self] in
+                guard let self else { return }
+                self.locationServicesEnabled = enabled
+                self.evaluate()
+            }
+        }
     }
 
     private func evaluate() {
@@ -100,7 +112,7 @@ public final class CoreLocationSpeedGuard: NSObject, ObservableObject, CLLocatio
         let status = manager.authorizationStatus
         Task { @MainActor in
             self.authorizationStatus = status
-            self.locationServicesEnabled = CLLocationManager.locationServicesEnabled()
+            self.refreshLocationServicesEnabled()
             if self.running && self.hasLocationPermission {
                 self.manager.startUpdatingLocation()
             }
