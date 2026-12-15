@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Enable when signing with a paid Apple Developer account approved for CarPlay Video Apps (iOS 26.4+).
+	     Note: Apple forbids combining com.apple.developer.carplay-video with com.apple.developer.carplay-audio. -->
+	<key>com.apple.developer.carplay-video</key>
+	<true/>
+</dict>
+</plist>

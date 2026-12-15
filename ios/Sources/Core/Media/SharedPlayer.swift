@@ -44,12 +44,15 @@ public final class SharedPlayer: ObservableObject {
     @Published public private(set) var activeSubtitleText: String?
     @Published public private(set) var lastError: String?
     @Published public private(set) var currentItemToken: UUID = UUID()
+    @Published public private(set) var isExternalPlaybackActive: Bool = false
 
     private let defaults: UserDefaults
     private var resumePositions: [String: Double] = [:]
     private var timeObserver: Any?
     private var statusObserver: NSKeyValueObservation?
     private var rateObserver: NSKeyValueObservation?
+    private var externalPlaybackObserver: NSKeyValueObservation?
+    private var displayCancellable: AnyCancellable?
     private var endObserver: NSObjectProtocol?
     private var activeSecurityURL: URL?
     private var lastSavedAt: Double = -10
@@ -61,6 +64,7 @@ public final class SharedPlayer: ObservableObject {
 
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        configureExternalPlayback()
         configureAudioSession()
         loadPersistedState()
         setupObservers()
@@ -76,17 +80,33 @@ public final class SharedPlayer: ObservableObject {
         activeSecurityURL?.stopAccessingSecurityScopedResource()
     }
 
+    private func configureExternalPlayback() {
+        player.allowsExternalPlayback = true
+        player.usesExternalPlaybackWhileExternalScreenIsActive = true
+        player.externalPlaybackVideoGravity = SharedCarDisplayStore.shared.display.fit.videoGravity
+    }
+
     private func configureAudioSession() {
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(
                 .playback,
                 mode: .moviePlayback,
-                options: [.allowAirPlay, .allowBluetoothA2DP]
+                policy: .longFormVideo,
+                options: []
             )
             try session.setActive(true)
         } catch {
-            // Best-effort on simulator/background transitions
+            do {
+                try session.setCategory(
+                    .playback,
+                    mode: .moviePlayback,
+                    options: [.allowAirPlay, .allowBluetoothA2DP]
+                )
+                try session.setActive(true)
+            } catch {
+                // Best-effort on simulator/background transitions
+            }
         }
     }
 
@@ -127,6 +147,18 @@ public final class SharedPlayer: ObservableObject {
                 self?.isPlaying = playing
             }
         }
+
+        externalPlaybackObserver = player.observe(\.isExternalPlaybackActive, options: [.initial, .new]) { [weak self] player, _ in
+            let active = player.isExternalPlaybackActive
+            Task { @MainActor [weak self] in
+                self?.isExternalPlaybackActive = active
+            }
+        }
+
+        displayCancellable = SharedCarDisplayStore.shared.$display
+            .sink { [weak self] display in
+                self?.player.externalPlaybackVideoGravity = display.fit.videoGravity
+            }
 
         endObserver = NotificationCenter.default.addObserver(
             forName: .AVPlayerItemDidPlayToEndTime,

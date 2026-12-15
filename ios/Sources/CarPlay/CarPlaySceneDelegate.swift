@@ -1,17 +1,20 @@
 import CarPlay
 import Combine
+import CoreMedia
 import UIKit
 
 @MainActor
 public final class CarPlayConnectionState: ObservableObject {
     public static let shared = CarPlayConnectionState()
     @Published public var isConnected: Bool = false
+    @Published public var supportsVideoPlayback: Bool = false
     private init() {}
 }
 
 @MainActor
-public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
+public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPSessionConfigurationDelegate {
     private var interfaceController: CPInterfaceController?
+    private var sessionConfiguration: CPSessionConfiguration?
     private var cancellables = Set<AnyCancellable>()
 
     private var watchListTemplate: CPListTemplate?
@@ -32,7 +35,14 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
     ) {
         Task { @MainActor in
             self.interfaceController = interfaceController
+            let sessionConfig = CPSessionConfiguration(delegate: self)
+            self.sessionConfiguration = sessionConfig
             CarPlayConnectionState.shared.isConnected = true
+            if #available(iOS 26.4, *) {
+                CarPlayConnectionState.shared.supportsVideoPlayback = sessionConfig.supportsVideoPlayback
+            } else {
+                CarPlayConnectionState.shared.supportsVideoPlayback = false
+            }
             self.speedGuard.start()
             self.liveCover.reconfigure()
             self.configureNowPlayingTemplate()
@@ -47,9 +57,21 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
     ) {
         Task { @MainActor in
             self.cancellables.removeAll()
+            self.sessionConfiguration = nil
             self.interfaceController = nil
             CarPlayConnectionState.shared.isConnected = false
+            CarPlayConnectionState.shared.supportsVideoPlayback = false
         }
+    }
+
+    public func sessionConfiguration(
+        _ sessionConfiguration: CPSessionConfiguration,
+        limitedUserInterfacesChanged limitedUserInterfaces: CPLimitableUserInterface
+    ) {
+        if #available(iOS 26.4, *) {
+            CarPlayConnectionState.shared.supportsVideoPlayback = sessionConfiguration.supportsVideoPlayback
+        }
+        refreshDisplayList()
     }
 
     private func setupRootTabBar() {
@@ -153,6 +175,22 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
                         fgHex: active ? 0x161715 : 0xD4FA56
                     )
                 )
+                item.isPlaying = active && playerStore.isPlaying
+                if #available(iOS 26.4, *) {
+                    let action: CPPlaybackConfiguration.Action = active
+                        ? (playerStore.isPlaying ? .pause : .play)
+                        : .play
+                    let elapsed = active ? CMTime(seconds: playerStore.currentTime, preferredTimescale: 600) : .zero
+                    let dur = active && playerStore.duration > 0
+                        ? CMTime(seconds: playerStore.duration, preferredTimescale: 600)
+                        : .zero
+                    item.playbackConfiguration = CPPlaybackConfiguration(
+                        preferredPresentation: .video,
+                        playbackAction: action,
+                        elapsedTime: elapsed,
+                        duration: dur
+                    )
+                }
                 item.handler = { [weak self] _, completion in
                     Task { @MainActor in
                         self?.playerStore.play(at: idx)
@@ -169,6 +207,14 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
             detailText: "test-pattern.mp4 · Persian subtitles ready",
             image: Self.khsSquircleIcon(systemName: "tv.fill", bgHex: 0xC9EDCF, fgHex: 0x163C26)
         )
+        if #available(iOS 26.4, *) {
+            testVideoItem.playbackConfiguration = CPPlaybackConfiguration(
+                preferredPresentation: .video,
+                playbackAction: .play,
+                elapsedTime: .zero,
+                duration: .zero
+            )
+        }
         testVideoItem.handler = { [weak self] _, completion in
             Task { @MainActor in
                 self?.playerStore.playBundledTestVideo()
@@ -183,6 +229,14 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
             detailText: streamURL,
             image: Self.khsSquircleIcon(systemName: "dot.radiowaves.left.and.right", bgHex: 0xB9DDF5, fgHex: 0x173C57)
         )
+        if #available(iOS 26.4, *) {
+            streamItem.playbackConfiguration = CPPlaybackConfiguration(
+                preferredPresentation: .video,
+                playbackAction: .play,
+                elapsedTime: .zero,
+                duration: .zero
+            )
+        }
         streamItem.handler = { [weak self] _, completion in
             Task { @MainActor in
                 self?.playerStore.openURL(streamURL, title: "Test HLS Stream")
@@ -281,9 +335,23 @@ public final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationScene
             }
         }
 
+        let videoSupported = CarPlayConnectionState.shared.supportsVideoPlayback
+        let videoModeItem = CPListItem(
+            text: videoSupported ? "CarPlay Video: Supported" : "CarPlay Video: Audio / Side Card",
+            detailText: videoSupported
+                ? "Vehicle allows CPPlaybackConfiguration.video while parked"
+                : "Requires carplay-video entitlement & parked head unit support",
+            image: Self.khsSquircleIcon(
+                systemName: videoSupported ? "play.tv.fill" : "airplayvideo",
+                bgHex: videoSupported ? 0xD4FA56 : 0xB9DDF5,
+                fgHex: videoSupported ? 0x161715 : 0x173C57
+            )
+        )
+        videoModeItem.handler = { _, completion in completion() }
+
         return [
             CPListSection(items: [sideCardItem, fitItem, layoutItem], header: "Car Display Sync", sectionIndexTitle: nil),
-            CPListSection(items: [lockItem], header: "Safety & Speed Guard", sectionIndexTitle: nil)
+            CPListSection(items: [lockItem, videoModeItem], header: "Safety & Video Capability", sectionIndexTitle: nil)
         ]
     }
 

@@ -177,8 +177,8 @@ public final class DiagnosticsStore: ObservableObject {
                 title: "Apple CarPlay Scene",
                 status: facts.carPlayConnected ? .ready : .conditional,
                 detail: facts.carPlayConnected
-                    ? "CPTemplateApplicationScene active with KHS tabs & Now Playing."
-                    : "Configured in Info.plist; connect CarPlay or Simulator External Displays → CarPlay."
+                    ? "CPTemplateApplicationScene active (videoPlaybackSupported: \(CarPlayConnectionState.shared.supportsVideoPlayback ? "Yes" : "No"))."
+                    : "Configured in Info.plist with iOS 26.4+ CPPlaybackConfiguration.video; test via Simulator External Displays → CarPlay."
             ),
             CapabilityItem(
                 id: "live_cover",
@@ -190,7 +190,7 @@ public final class DiagnosticsStore: ObservableObject {
                 id: "airplay_pip",
                 title: "AirPlay Video & PiP",
                 status: .ready,
-                detail: "AVRoutePickerView & AVPictureInPictureController backed by SharedPlayer."
+                detail: "AVRoutePickerView, .longFormVideo policy & AVPlayer external playback active: \(SharedPlayer.shared.isExternalPlaybackActive ? "Yes" : "Standby")."
             ),
             CapabilityItem(
                 id: "speed_lock",
@@ -202,7 +202,7 @@ public final class DiagnosticsStore: ObservableObject {
                 id: "entitlements",
                 title: "CarPlay Entitlements",
                 status: .info,
-                detail: "Simulator runs out of the box; device CarPlay requires com.apple.developer.carplay-audio in paid profile."
+                detail: "Free Personal Teams run on iPhone + Simulator; real car CarPlay requires Apple-approved com.apple.developer.carplay-video (or carplay-audio) in a paid profile."
             )
         ]
     }

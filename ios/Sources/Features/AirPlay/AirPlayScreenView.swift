@@ -21,11 +21,13 @@ public struct AirPlayScreenView: View {
                         .foregroundStyle(colors.muted)
                 }
 
-                KhsCard(tone: displayMonitor.hasExternalDisplay ? .success : .sky) {
+                    KhsCard(tone: displayMonitor.hasExternalDisplay || playerStore.isExternalPlaybackActive ? .success : .sky) {
                     HStack {
                         KhsBadge(
-                            displayMonitor.hasExternalDisplay ? "EXTERNAL DISPLAY ACTIVE" : "READY TO ROUTE",
-                            containerColor: displayMonitor.hasExternalDisplay ? colors.success : colors.skyInk,
+                            playerStore.isExternalPlaybackActive
+                                ? "AIRPLAY VIDEO ACTIVE"
+                                : (displayMonitor.hasExternalDisplay ? "EXTERNAL DISPLAY ACTIVE" : "READY TO ROUTE"),
+                            containerColor: displayMonitor.hasExternalDisplay || playerStore.isExternalPlaybackActive ? colors.success : colors.skyInk,
                             contentColor: .white
                         )
                         Spacer()
@@ -34,7 +36,11 @@ public struct AirPlayScreenView: View {
                             .background(colors.lime, in: Circle())
                     }
 
-                    Text(displayMonitor.hasExternalDisplay ? "\(max(1, displayMonitor.externalDisplayCount)) external display connected" : "Tap the AirPlay icon to choose a display")
+                    Text(
+                        playerStore.isExternalPlaybackActive
+                            ? "Streaming video via AirPlay external playback"
+                            : (displayMonitor.hasExternalDisplay ? "\(max(1, displayMonitor.externalDisplayCount)) external display connected" : "Tap the AirPlay icon to choose a display")
+                    )
                         .font(KhsFont.titleLarge)
 
                     Text("Active track: \(playerStore.currentEntry?.title ?? "None selected") · \(playerStore.isPlaying ? "Playing" : "Paused")")
@@ -46,8 +52,10 @@ public struct AirPlayScreenView: View {
                         .font(KhsFont.titleMedium)
 
                     factRow("Connected Screens", "\(displayMonitor.connectedScreenCount)")
+                    factRow("External AirPlay Video", playerStore.isExternalPlaybackActive ? "Active" : "Standby")
                     factRow("CarPlay Template Scene", CarPlayConnectionState.shared.isConnected ? "Connected" : "Standby")
-                    factRow("AirPlay Policy", "AVAudioSession .playback + allowsExternalPlayback")
+                    factRow("CarPlay Video (iOS 26.4+)", CarPlayConnectionState.shared.supportsVideoPlayback ? "Supported" : "Not reported")
+                    factRow("AirPlay Policy", "AVAudioSession .longFormVideo + externalPlayback")
                     factRow("Car Surface Layout", "\(displayStore.display.layout.label) (\(displayStore.display.fit.label))")
 
                     KhsOutlineButton("Refresh screen detection", systemImage: "arrow.clockwise") {

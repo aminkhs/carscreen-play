@@ -32,8 +32,12 @@ xcodebuild test \
 
 ## Real iPhone + CarPlay Entitlements
 
-`Config/CarScreenPlay.entitlements` is intentionally empty so Simulator and local unsigned builds succeed out of the box.
+`Config/CarScreenPlay.entitlements` is intentionally empty so Simulator and Free Personal Team iPhone builds compile and run out of the box.
 
-When signing for a physical iPhone with a paid Apple Developer account and an Apple-approved CarPlay profile:
-1. Update `CODE_SIGN_ENTITLEMENTS` for your target in `project.yml` (or Xcode Signing & Capabilities) to `Config/CarScreenPlay-CarPlay.entitlements`, which enables `com.apple.developer.carplay-audio` (and optional `com.apple.developer.carplay-maps` when approved).
-2. Re-run `xcodegen generate` and select your Development Team.
+> **Why doesn't the app icon appear on a physical car's CarPlay screen with a Free Personal Apple ID?**
+> Apple strictly requires an approved CarPlay entitlement in your provisioning profile for iOS to display any app on a car's CarPlay head unit. (The old iOS 26.4 loophole used by apps like APTV was patched by Apple in newer iOS updates such as iOS 27.2.)
+
+When signing with a paid Apple Developer account and an Apple-approved CarPlay profile (`https://developer.apple.com/contact/carplay/`):
+1. For **CarPlay Video (iOS 26.4+)** (`CPPlaybackConfiguration.video` + AirPlay video-in-car while parked): set `CODE_SIGN_ENTITLEMENTS` to `Config/CarScreenPlay-CarPlay-Video.entitlements` (`com.apple.developer.carplay-video`).
+2. Or for **CarPlay Audio + Live Side Card** only: set `CODE_SIGN_ENTITLEMENTS` to `Config/CarScreenPlay-CarPlay.entitlements` (`com.apple.developer.carplay-audio`). *(Apple forbids combining `carplay-video` and `carplay-audio` in the same binary on iOS 26.3+.)*
+3. Re-run `xcodegen generate` and select your paid Development Team.

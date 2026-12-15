@@ -79,7 +79,7 @@ public struct CarSetupView: View {
                 .font(KhsFont.titleLarge)
 
             Text(
-                "Scene manifest: Phone + CPTemplateApplicationScene\nExternal displays detected: \(externalDisplays)\nEntitlements: Simulator works out of the box; device CarPlay uses CarScreenPlay-CarPlay.entitlements."
+                "Scene manifest: Phone + CPTemplateApplicationScene\nCarPlay Video (iOS 26.4+): \(carPlayState.supportsVideoPlayback ? "Supported" : "Waiting / Entitlement required")\nExternal displays detected: \(externalDisplays)\nEntitlements: Personal Team builds run on iPhone; real CarPlay display requires Apple-approved CarScreenPlay-CarPlay-Video.entitlements."
             )
             .font(KhsFont.bodySmall)
         }
@@ -228,9 +228,9 @@ public struct CarSetupView: View {
 
             KhsCard(tone: .butter) {
                 KhsBadge("STEP 02", containerColor: colors.butterInk, contentColor: .white)
-                Text("Enable CarPlay Entitlement for Real iPhone")
+                Text("Enable CarPlay Video Entitlement for Real iPhone")
                     .font(KhsFont.titleMedium)
-                Text("When signing with a paid Apple Developer profile approved for CarPlay Audio, switch CODE_SIGN_ENTITLEMENTS to Config/CarScreenPlay-CarPlay.entitlements.")
+                Text("Free 7-day Personal Apple IDs cannot show apps on a physical car screen. With a paid Apple Developer account, request CarPlay Video App approval at developer.apple.com/contact/carplay/ and set CODE_SIGN_ENTITLEMENTS to Config/CarScreenPlay-CarPlay-Video.entitlements (or CarScreenPlay-CarPlay.entitlements for audio-only).")
                     .font(KhsFont.bodyMedium)
             }
 

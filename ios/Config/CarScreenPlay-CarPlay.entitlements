@@ -2,7 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Enable when signing with a paid Apple Developer account & CarPlay provisioning profile -->
+	<!-- Enable when signing with a paid Apple Developer account & CarPlay Audio provisioning profile.
+	     For CarPlay Video Apps (iOS 26.4+), use CarScreenPlay-CarPlay-Video.entitlements instead
+	     (Apple forbids combining carplay-video with carplay-audio on iOS 26.3+). -->
 	<key>com.apple.developer.carplay-audio</key>
 	<true/>
 	<!-- Optional: unlock custom CPMapTemplate / CPWindow video surface when approved by Apple -->
